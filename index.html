@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アリエク セールカレンダー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>アリエク セールカレンダー</h1>
+    <p class="subtitle">AliExpress（アリエク）のセール日程を日本時間で表示します</p>
+  </header>
+
+  <!-- カウントダウン -->
+  <section class="countdown-section">
+    <h2>次のセールまでのカウントダウン</h2>
+    <div class="countdown" id="countdown">
+      <div class="countdown-item">
+        <span class="value" id="days">00</span>
+        <span class="label">日</span>
+      </div>
+      <div class="countdown-item">
+        <span class="value" id="hours">00</span>
+        <span class="label">時</span>
+      </div>
+      <div class="countdown-item">
+        <span class="value" id="minutes">00</span>
+        <span class="label">分</span>
+      </div>
+      <div class="countdown-item">
+        <span class="value" id="seconds">00</span>
+        <span class="label">秒</span>
+      </div>
+    </div>
+    <p id="next-sale-name" class="next-sale-name">セールを読み込んでいます...</p>
+  </section>
+
+  <!-- 月別カレンダー -->
+  <section class="calendar-section">
+    <h2>月別カレンダー</h2>
+    <div class="calendar-controls">
+      <button id="prev-month">&lt; 前月</button>
+      <span id="current-month" class="current-month">2026年1月</span>
+      <button id="next-month">次月 &gt;</button>
+    </div>
+    <div class="calendar-grid" id="calendar-grid"></div>
+    <div class="calendar-legend">
+      <span class="legend-item large predicted">大型セール（予想）</span>
+      <span class="legend-item medium">中規模セール</span>
+      <span class="legend-item small">小型セール</span>
+      <span class="legend-item past">過去のセール</span>
+    </div>
+  </section>
+
+  <!-- セール一覧 -->
+  <section class="sales-list-section">
+    <h2>セール一覧</h2>
+    <div class="sales-list" id="sales-list"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 アリエク セールカレンダー | 日程・割引・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

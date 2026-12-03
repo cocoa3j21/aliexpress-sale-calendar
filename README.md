@@ -1,0 +1,90 @@
+# アリエク セールカレンダー
+
+AliExpress（アリエク）のセール日程を日本時間で表示する静的ウェブページです。
+GitHub Pages で公開でき、外部API・サーバー・データベースは一切使用しません。
+
+## 概要
+
+- 次のセールまでのカウントダウンを表示
+- 月別カレンダーでセール期間を色付き表示
+- セール一覧から「Googleカレンダーに追加」ICSファイルをダウンロード
+- スマホ対応のレスポンシブ・ダークテーマデザイン
+- セール情報は `sales.json` で管理し、編集するだけで画面が更新されます
+
+## 公開方法（GitHub Pages）
+
+1. このリポジトリ（またはフォークしたリポジトリ）に `aliexpress-sale-calendar/` フォルダをコミット・push します。
+2. GitHub リポジトリの **Settings > Pages** を開きます。
+3. **Build and deployment > Source** で「Deploy from a branch」を選択。
+4. Branch で `main`（または `master`）とフォルダ `/aliexpress-sale-calendar`（またはルート）を指定し、**Save** します。
+5. 数分後、指定した GitHub Pages URL でページが公開されます。
+
+※ ルートに直接置く場合は、サブフォルダ指定なしでルートブランチを選択してください。
+
+## `sales.json` の更新方法
+
+`aliexpress-sale-calendar/sales.json` を編集するだけで、カレンダーとカウントダウンが自動的に更新されます。
+
+## 使い方（ローカル確認）
+
+1. `d:/workspace/aliexpress-sale-calendar/` ディレクトリで `python -m http.server 8000` を実行する。
+2. ブラウザで `http://localhost:8000/` を開く。
+3. `index.html` をダブルクリックで直接開くと、ブラウザのセキュリティ制約により `fetch` が失敗し、`sales.json` が読み込まれない場合がある。必ずローカルサーバー経由でアクセスすること。
+
+## 日程の確認方法
+
+AliExpress のセール日程は頻繁に変更される可能性があります。以下の方法で最新情報を確認し、`sales.json` を更新してください。
+
+1. AliExpress 公式サイトまたはアプリのセールページを確認
+2. AliExpress Japan の公式SNS（X/Twitter、Instagram等）での告知を確認
+3. セールページのカウントダウンタイマーから開始・終了日時を読み取る
+4. 確定した日程を `sales.json` の `start` / `end` に反映してください
+
+## 注意事項
+
+- 本ページに掲載する日程・割引率・対象商品は、予告なく変動する可能性があります。
+- 購入前に必ず **AliExpress公式サイト** で最新のセール情報をご確認ください。
+- 本ツールは非公式のファン作成ツールであり、AliExpress株式会社とは関係ありません。
+- ICSファイルはブラウザ上でJavaScriptにより生成・ダウンロードされます。サーバー側での処理は行いません。
+
+## ライセンス
+
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+### 編集項目
+
+| 項目 | 内容 | 例 |
+|------|------|-----|
+| `id` | セールを一意に識別するID | `"winter-sale-2026"` |
+| `name` | セール名 | `"ウィンターセール"` |
+| `start` | 開始日時（ISO 8601、日本時間） | `"2026-01-12T10:00:00+09:00"` |
+| `end` | 終了日時（ISO 8601、日本時間） | `"2026-01-18T23:59:00+09:00"` |
+| `scale` | 規模 | `"大型"` / `"中規模"` / `"小型"` |
+| `status` | 確定状況 | `"predicted"` |
+| `note` | 備考 | 日程変動の注意文 |
+
+### status の使い分け
+
+すべてのセールは `predicted`（予想）として管理してください。
+日程が確定した場合も、このツールでは `predicted` のまま運用し、ユーザーがAliExpress公式で最終確認する前提としてください。
+
+編集後は `sales.json` を保存し、GitHub に push すれば反映されます。
