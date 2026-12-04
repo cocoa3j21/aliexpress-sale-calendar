@@ -72,11 +72,33 @@ header {
   border-bottom: 1px solid var(--border-color);
 }
 
-/* テーマ切り替えボタン */
-.theme-toggle {
+/* ヘッダー右上のコントロール（言語・テーマ） */
+.header-controls {
   position: absolute;
   top: 1rem;
   right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-select {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 0.5rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: background 0.2s, border-color 0.2s;
+}
+.lang-select:hover {
+  border-color: var(--accent);
+}
+
+/* テーマ切り替えボタン */
+.theme-toggle {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   color: var(--text-main);
@@ -477,5 +499,25 @@ footer {
 
   h2 {
     font-size: 1.1rem;
+  }
+
+  header {
+    padding-top: 3.25rem;
+  }
+
+  .header-controls {
+    top: 0.75rem;
+    right: 0.75rem;
+    gap: 0.4rem;
+  }
+
+  .lang-select {
+    font-size: 0.8rem;
+    padding: 0.4rem;
+  }
+
+  .theme-toggle {
+    font-size: 1rem;
+    padding: 0.4rem 0.6rem;
   }
 }

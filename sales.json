@@ -7,7 +7,9 @@
       "end": "2026-01-18T23:59:00+09:00",
       "scale": "大型",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Winter Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "valentine-sale-2026",
@@ -16,7 +18,9 @@
       "end": "2026-02-16T23:59:00+09:00",
       "scale": "中規模",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Valentine's Day Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "spring-arrival-sale-2026",
@@ -25,7 +29,9 @@
       "end": "2026-03-16T23:59:00+09:00",
       "scale": "中規模",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Spring Arrival Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "anniversary-sale-2026",
@@ -34,7 +40,9 @@
       "end": "2026-04-02T23:59:00+09:00",
       "scale": "大型",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Anniversary Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "spring-excitement-sale-2026",
@@ -43,7 +51,9 @@
       "end": "2026-04-16T23:59:00+09:00",
       "scale": "小型",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Spring Excitement Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "early-summer-sale-2026",
@@ -52,7 +62,9 @@
       "end": "2026-05-16T23:59:00+09:00",
       "scale": "中規模",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Early Summer Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "summer-sale-2026",
@@ -61,7 +73,9 @@
       "end": "2026-06-24T23:59:00+09:00",
       "scale": "大型",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Summer Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "summer-clearance-sale-2026",
@@ -70,7 +84,9 @@
       "end": "2026-08-16T23:59:00+09:00",
       "scale": "中規模",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Summer Clearance Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "singles-day-sale-2026",
@@ -79,7 +95,9 @@
       "end": "2026-11-11T23:59:00+09:00",
       "scale": "大型",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "11.11 Singles' Day Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "black-friday-sale-2026",
@@ -88,7 +106,9 @@
       "end": "2026-12-02T23:59:00+09:00",
       "scale": "大型",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "Black Friday Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     },
     {
       "id": "year-end-sale-2026",
@@ -97,7 +117,9 @@
       "end": "2026-12-18T23:59:00+09:00",
       "scale": "大型",
       "status": "predicted",
-      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。"
+      "note": "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+      "name_en": "12.12 Year-End Sale",
+      "note_en": "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing."
     }
   ]
 }

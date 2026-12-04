@@ -18,8 +18,172 @@ const els = {
   salesList: document.getElementById("sales-list"),
 };
 
+/* ---------- 多言語（i18n） ---------- */
+const LANG_KEY = "aliexpress-sale-lang";
+const SUPPORTED_LANGS = ["ja", "en"];
+let currentLang = "ja";
+
+const I18N = {
+  ja: {
+    title: "アリエク セールカレンダー",
+    subtitle: "AliExpress（アリエク）のセール日程を日本時間で表示します",
+    countdownHeading: "次のセールまでのカウントダウン",
+    days: "日",
+    hours: "時",
+    minutes: "分",
+    seconds: "秒",
+    loading: "セールを読み込んでいます...",
+    noUpcoming: "現在、予定されているセールはありません。",
+    nextSalePrefix: "次: ",
+    ongoing: "（開催中）",
+    calendarHeading: "月別カレンダー",
+    prevMonth: "< 前月",
+    nextMonth: "次月 >",
+    legendLarge: "大型セール（予想）",
+    legendMedium: "中規模セール",
+    legendSmall: "小型セール",
+    legendPast: "過去のセール",
+    salesListHeading: "セール一覧",
+    supportHeading: "投げ銭",
+    supportText: "このツールが役に立った、あるいは記事が面白かったという方がいれば、投げ銭で応援していただけるとうれしいです。",
+    coffeeButton: "☕ Buy Me a Coffee",
+    footerCopy: "© 2026 アリエク セールカレンダー | 日程・割引・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+    footerDisclaimer: "本サイトは非公式のファン作成ツールであり、AliExpressおよびAliExpress関連会社とは関係ありません。",
+    statusPredicted: "予想",
+    jstLabel: "（日本時間）",
+    dateRangeSeparator: " 〜 ",
+    icsButton: "Googleカレンダーに追加（ICSダウンロード）",
+    scaleLarge: "大型",
+    scaleMedium: "中規模",
+    scaleSmall: "小型",
+    saleSuffix: "セール",
+    error: "エラー: セールデータを読み込めませんでした。",
+    saleNote: "日程・割引率・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
+    themeLight: "ライトモードに切り替え",
+    themeDark: "ダークモードに切り替え",
+    icsSummarySuffix: "（AliExpress）",
+  },
+  en: {
+    title: "AliExpress Sale Calendar",
+    subtitle: "AliExpress sale schedule in Japan Standard Time (JST)",
+    countdownHeading: "Countdown to the Next Sale",
+    days: "Days",
+    hours: "Hours",
+    minutes: "Min",
+    seconds: "Sec",
+    loading: "Loading sales...",
+    noUpcoming: "There are currently no upcoming sales.",
+    nextSalePrefix: "Next: ",
+    ongoing: " (ongoing)",
+    calendarHeading: "Monthly Calendar",
+    prevMonth: "< Prev",
+    nextMonth: "Next >",
+    legendLarge: "Large Sale (Predicted)",
+    legendMedium: "Medium Sale",
+    legendSmall: "Small Sale",
+    legendPast: "Past Sale",
+    salesListHeading: "Sale List",
+    supportHeading: "Support",
+    supportText: "If this tool was helpful or the article was interesting, please consider supporting me with a coffee.",
+    coffeeButton: "☕ Buy Me a Coffee",
+    footerCopy: "© 2026 AliExpress Sale Calendar | Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing.",
+    footerDisclaimer: "This site is an unofficial fan-made tool and is not affiliated with AliExpress or its related companies.",
+    statusPredicted: "Predicted",
+    jstLabel: " (JST)",
+    dateRangeSeparator: " - ",
+    icsButton: "Add to Google Calendar (Download ICS)",
+    scaleLarge: "Large",
+    scaleMedium: "Medium",
+    scaleSmall: "Small",
+    saleSuffix: " Sale",
+    error: "Error: Could not load sale data.",
+    saleNote: "Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing.",
+    themeLight: "Switch to light mode",
+    themeDark: "Switch to dark mode",
+    icsSummarySuffix: " (AliExpress)",
+  },
+};
+
+function t(key) {
+  const dict = I18N[currentLang] || I18N.ja;
+  return dict[key] !== undefined ? dict[key] : I18N.ja[key] || key;
+}
+
+function detectLang() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get("lang");
+  if (SUPPORTED_LANGS.includes(urlLang)) return urlLang;
+  const saved = localStorage.getItem(LANG_KEY);
+  if (SUPPORTED_LANGS.includes(saved)) return saved;
+  const nav = (navigator.language || "ja").toLowerCase();
+  return nav.startsWith("ja") ? "ja" : "en";
+}
+
+function applyI18n() {
+  document.documentElement.lang = currentLang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key);
+  });
+}
+
+function initLang() {
+  currentLang = detectLang();
+  applyI18n();
+  const sel = document.getElementById("lang-select");
+  if (sel) {
+    sel.value = currentLang;
+    sel.addEventListener("change", () => setLang(sel.value));
+  }
+}
+
+function setLang(lang) {
+  if (!SUPPORTED_LANGS.includes(lang)) lang = "ja";
+  currentLang = lang;
+  localStorage.setItem(LANG_KEY, lang);
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url.toString());
+  } catch (err) {
+    /* URL 更新に非対応の環境ではスキップ */
+  }
+  applyI18n();
+  updateThemeButton();
+  renderCountdown();
+  renderCalendar();
+  renderSalesList();
+}
+
+function saleName(sale) {
+  if (currentLang === "en" && sale.name_en) return sale.name_en;
+  return sale.name;
+}
+
+function saleNote(sale) {
+  if (currentLang === "en") return sale.note_en || t("saleNote");
+  return sale.note || t("saleNote");
+}
+
+function scaleLabel(scale) {
+  const map = {
+    "大型": { ja: "大型", en: "Large" },
+    "中規模": { ja: "中規模", en: "Medium" },
+    "小型": { ja: "小型", en: "Small" },
+  };
+  const entry = map[scale];
+  return entry ? entry[currentLang] || entry.ja : scale;
+}
+
+function scaleKey(scale) {
+  const map = { "大型": "large", "中規模": "medium", "小型": "small" };
+  return map[scale] || "small";
+}
+
 // 初期化
 async function init() {
+  initLang();
   initTheme();
   try {
     const res = await fetch(SALES_JSON_URL);
@@ -48,18 +212,24 @@ async function init() {
     });
   } catch (err) {
     console.error(err);
-    if (els.nextSaleName) els.nextSaleName.textContent = "エラー: セールデータを読み込めませんでした。";
+    if (els.nextSaleName) els.nextSaleName.textContent = t("error");
   }
 }
 
-function formatDateJP(date) {
+function formatDate(date) {
+  if (currentLang === "en") {
+    return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" }).format(date);
+  }
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const d = String(date.getDate()).padStart(2, "0");
   return `${y}/${m}/${d}`;
 }
 
-function formatMonthJP(date) {
+function formatMonth(date) {
+  if (currentLang === "en") {
+    return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long" }).format(date);
+  }
   const y = date.getFullYear();
   const m = date.getMonth() + 1;
   return `${y}年${m}月`;
@@ -78,7 +248,7 @@ function renderCountdown() {
     if (els.hours) els.hours.textContent = "00";
     if (els.minutes) els.minutes.textContent = "00";
     if (els.seconds) els.seconds.textContent = "00";
-    if (els.nextSaleName) els.nextSaleName.textContent = "現在、予定されているセールはありません。";
+    if (els.nextSaleName) els.nextSaleName.textContent = t("noUpcoming");
     return;
   }
 
@@ -91,9 +261,9 @@ function renderCountdown() {
       renderCountdown();
       return;
     }
-    showDiff(diffEnd, next.name + "（開催中）");
+    showDiff(diffEnd, saleName(next) + t("ongoing"));
   } else {
-    showDiff(diffMs, next.name);
+    showDiff(diffMs, saleName(next));
   }
 }
 
@@ -108,19 +278,21 @@ function showDiff(diffMs, label) {
   if (els.hours) els.hours.textContent = pad2(hours);
   if (els.minutes) els.minutes.textContent = pad2(minutes);
   if (els.seconds) els.seconds.textContent = pad2(seconds);
-  if (els.nextSaleName) els.nextSaleName.textContent = "次: " + label;
+  if (els.nextSaleName) els.nextSaleName.textContent = t("nextSalePrefix") + label;
 }
 /* ---------- カレンダー ---------- */
 
 function renderCalendar() {
   if (!els.calendarGrid || !els.currentMonth) return;
 
-  els.currentMonth.textContent = formatMonthJP(currentViewDate);
+  els.currentMonth.textContent = formatMonth(currentViewDate);
 
   const year = currentViewDate.getFullYear();
   const month = currentViewDate.getMonth();
 
-  const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
+  const weekdays = currentLang === "en"
+    ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    : ["日", "月", "火", "水", "木", "金", "土"];
   els.calendarGrid.innerHTML = "";
   weekdays.forEach((w) => {
     const div = document.createElement("div");
@@ -168,8 +340,7 @@ function renderCalendar() {
       const top = salesOnDay[0];
 
       const dot = document.createElement("span");
-      const scaleClassMap = { 大型: "large", 中規模: "medium", 小型: "small" };
-      dot.className = "sale-dot " + (scaleClassMap[top.scale] || "") + " predicted";
+      dot.className = "sale-dot " + scaleKey(top.scale) + " predicted";
       div.appendChild(dot);
     }
 
@@ -200,19 +371,19 @@ function renderSalesList() {
     const item = document.createElement("div");
     item.className = "sale-item " + (sale.endDate <= now ? "past" : "");
 
-    const scaleClass = "scale-" + sale.scale;
-    const startStr = formatDateJP(sale.startDate);
-    const endStr = formatDateJP(sale.endDate);
+    const scaleClass = "scale-" + scaleKey(sale.scale);
+    const startStr = formatDate(sale.startDate);
+    const endStr = formatDate(sale.endDate);
 
     item.innerHTML =
       '<div class="sale-header">' +
-      '<span class="sale-name">' + escapeHtml(sale.name) + "</span>" +
-      '<span class="scale-badge ' + scaleClass + '">' + escapeHtml(sale.scale) + "</span>" +
-      '<span class="status-badge status-predicted">予想</span>' +
+      '<span class="sale-name">' + escapeHtml(saleName(sale)) + "</span>" +
+      '<span class="scale-badge ' + scaleClass + '">' + escapeHtml(scaleLabel(sale.scale)) + "</span>" +
+      '<span class="status-badge status-predicted">' + escapeHtml(t("statusPredicted")) + "</span>" +
       "</div>" +
-      '<div class="sale-date">' + startStr + " 〜 " + endStr + "（日本時間）</div>" +
-      '<div class="sale-note">' + escapeHtml(sale.note) + "</div>" +
-      '<button class="ics-button" data-id="' + sale.id + '">Googleカレンダーに追加（ICSダウンロード）</button>';
+      '<div class="sale-date">' + startStr + t("dateRangeSeparator") + endStr + escapeHtml(t("jstLabel")) + "</div>" +
+      '<div class="sale-note">' + escapeHtml(saleNote(sale)) + "</div>" +
+      '<button class="ics-button" data-id="' + sale.id + '">' + escapeHtml(t("icsButton")) + "</button>";
 
     els.salesList.appendChild(item);
   });
@@ -233,7 +404,7 @@ function downloadICS(sale) {
   const end = formatICS(sale.endDate);
   const now = formatICS(new Date());
   const uid = "aliexpress-sale-" + sale.id + "-" + sale.startDate.getTime() + "@example.com";
-  const desc = escapeHtml(sale.name) + "\\n" + escapeHtml(sale.scale) + "セール\\n" + escapeHtml(sale.note);
+  const desc = escapeHtml(saleName(sale)) + "\\n" + escapeHtml(scaleLabel(sale.scale) + t("saleSuffix")) + "\\n" + escapeHtml(saleNote(sale));
 
   const icsContent =
     "BEGIN:VCALENDAR\r\n" +
@@ -246,7 +417,7 @@ function downloadICS(sale) {
     "DTSTAMP:" + now + "\r\n" +
     "DTSTART;TZID=Asia/Tokyo:" + start + "\r\n" +
     "DTEND;TZID=Asia/Tokyo:" + end + "\r\n" +
-    "SUMMARY:" + escapeHtml(sale.name) + "（AliExpress）\r\n" +
+    "SUMMARY:" + escapeHtml(saleName(sale)) + escapeHtml(t("icsSummarySuffix")) + "\r\n" +
     "DESCRIPTION:" + desc + "\r\n" +
     "END:VEVENT\r\n" +
     "END:VCALENDAR\r\n";
@@ -292,14 +463,18 @@ function getPreferredTheme() {
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
+function updateThemeButton() {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  const theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  btn.textContent = theme === "dark" ? "☀️" : "🌙";
+  btn.setAttribute("aria-label", theme === "dark" ? t("themeLight") : t("themeDark"));
+  btn.setAttribute("title", theme === "dark" ? t("themeLight") : t("themeDark"));
+}
+
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  const btn = document.getElementById("theme-toggle");
-  if (btn) {
-    btn.textContent = theme === "dark" ? "☀️" : "🌙";
-    btn.setAttribute("aria-label", theme === "dark" ? "ライトモードに切り替え" : "ダークモードに切り替え");
-    btn.setAttribute("title", theme === "dark" ? "ライトモードに切り替え" : "ダークモードに切り替え");
-  }
+  updateThemeButton();
 }
 
 function initTheme() {
