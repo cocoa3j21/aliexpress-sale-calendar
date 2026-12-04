@@ -20,6 +20,7 @@ const els = {
 
 // 初期化
 async function init() {
+  initTheme();
   try {
     const res = await fetch(SALES_JSON_URL);
     if (!res.ok) throw new Error("sales.json の読み込みに失敗しました");
@@ -280,6 +281,38 @@ function escapeHtml(text) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+/* ---------- テーマ切り替え ---------- */
+const THEME_KEY = "aliexpress-sale-theme";
+
+function getPreferredTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", theme === "dark" ? "ライトモードに切り替え" : "ダークモードに切り替え");
+    btn.setAttribute("title", theme === "dark" ? "ライトモードに切り替え" : "ダークモードに切り替え");
+  }
+}
+
+function initTheme() {
+  applyTheme(getPreferredTheme());
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+  }
 }
 
 init();

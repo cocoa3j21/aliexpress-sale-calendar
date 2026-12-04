@@ -1,19 +1,50 @@
 /* アリエク セールカレンダー スタイルシート */
-/* PCメイン・ダークテーマ */
+/* AliExpress ブランドカラー（赤・オレンジ）を基調にしたテーマ */
 
 :root {
-  --bg-color: #0f172a;
-  --card-bg: #1e293b;
-  --text-main: #f8fafc;
-  --text-sub: #94a3b8;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --large-color: #f472b6;
-  --medium-color: #bbf7d0;
-  --small-color: #cbd5e1;
+  /* ダークモード（デフォルト） */
+  --bg-color: #141414;
+  --card-bg: #242424;
+  --text-main: #f5f5f5;
+  --text-sub: #a3a3a3;
+  --accent: #ff4d4f;
+  --accent-hover: #ff7a45;
+  --large-color: #ff4d4f;
+  --medium-color: #ffa940;
+  --small-color: #bfbfbf;
   --predicted-opacity: 0.55;
   --past-opacity: 0.35;
-  --border-color: #334155;
+  --border-color: #3a3a3a;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --badge-text: #ffffff;
+  --today-text: #141414;
+  --today-shadow: rgba(255, 77, 79, 0.6);
+  --countdown-bg: rgba(255, 77, 79, 0.12);
+  --control-hover: #333333;
+  --status-bg: rgba(255, 77, 79, 0.2);
+}
+
+:root[data-theme="light"] {
+  /* ライトモード */
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-main: #1a1a1a;
+  --text-sub: #666666;
+  --accent: #e62e04;
+  --accent-hover: #ff6a00;
+  --large-color: #e62e04;
+  --medium-color: #ff8c1a;
+  --small-color: #8c8c8c;
+  --predicted-opacity: 0.6;
+  --past-opacity: 0.4;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --badge-text: #ffffff;
+  --today-text: #ffffff;
+  --today-shadow: rgba(230, 46, 4, 0.4);
+  --countdown-bg: rgba(230, 46, 4, 0.08);
+  --control-hover: #f0f0f0;
+  --status-bg: rgba(230, 46, 4, 0.1);
 }
 
 * {
@@ -35,9 +66,30 @@ body {
 }
 
 header {
+  position: relative;
   padding: 1.5rem 1rem;
   text-align: center;
   border-bottom: 1px solid var(--border-color);
+}
+
+/* テーマ切り替えボタン */
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: background 0.2s, border-color 0.2s;
+}
+.theme-toggle:hover {
+  background: var(--control-hover);
+  border-color: var(--accent);
 }
 
 header h1 {
@@ -62,7 +114,7 @@ section {
   background: var(--card-bg);
   border-radius: 12px;
   padding: 1.25rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 6px -1px var(--shadow-color);
   border: 1px solid var(--border-color);
 }
 
@@ -85,7 +137,7 @@ h2 {
 
 .countdown-item {
   text-align: center;
-  background: rgba(56, 189, 248, 0.1);
+  background: var(--countdown-bg);
   border: 1px solid var(--accent);
   border-radius: 8px;
   padding: 0.75rem 1rem;
@@ -132,7 +184,7 @@ h2 {
 }
 
 .calendar-controls button:hover {
-  background: #2d3748;
+  background: var(--control-hover);
   border-color: var(--accent);
 }
 
@@ -176,9 +228,9 @@ h2 {
 
 .calendar-day.today {
   background: var(--accent);
-  color: var(--bg-color);
+  color: var(--today-text);
   font-weight: 700;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 0 2px var(--today-shadow);
 }
 
 .calendar-day.past {
@@ -245,9 +297,9 @@ h2 {
   letter-spacing: 0.5px;
 }
 
-.scale-large { background-color: var(--large-color); color: #000; }
-.scale-medium { background-color: var(--medium-color); color: #000; }
-.scale-small { background-color: var(--small-color); color: #000; }
+.scale-large { background-color: var(--large-color); color: var(--badge-text); }
+.scale-medium { background-color: var(--medium-color); color: var(--badge-text); }
+.scale-small { background-color: var(--small-color); color: var(--badge-text); }
 
 .status-badge {
   font-size: 0.75rem;
@@ -258,7 +310,7 @@ h2 {
 }
 
 .status-predicted {
-  background: rgba(56, 189, 248, 0.2);
+  background: var(--status-bg);
   color: var(--accent);
   border-color: var(--accent);
 }
@@ -275,7 +327,7 @@ h2 {
   margin-top: 0.5rem;
   align-self: flex-start;
   background: var(--accent);
-  color: #000;
+  color: var(--today-text);
   border: none;
   padding: 0.6rem 1rem;
   border-radius: 6px;
