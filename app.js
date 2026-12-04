@@ -20,7 +20,7 @@ const els = {
 
 /* ---------- 多言語（i18n） ---------- */
 const LANG_KEY = "aliexpress-sale-lang";
-const SUPPORTED_LANGS = ["ja", "en"];
+const SUPPORTED_LANGS = ["ja", "en", "pt", "ko", "es", "fr"];
 let currentLang = "ja";
 
 const I18N = {
@@ -102,6 +102,162 @@ const I18N = {
     themeDark: "Switch to dark mode",
     icsSummarySuffix: " (AliExpress)",
   },
+  pt: {
+    title: "Calendário de Promoções AliExpress",
+    subtitle: "Cronograma de promoções da AliExpress no Horário Padrão do Japão (JST)",
+    countdownHeading: "Contagem regressiva para a próxima promoção",
+    days: "Dias",
+    hours: "Horas",
+    minutes: "Min",
+    seconds: "Seg",
+    loading: "Carregando promoções...",
+    noUpcoming: "No momento, não há promoções programadas.",
+    nextSalePrefix: "Próxima: ",
+    ongoing: " (em andamento)",
+    calendarHeading: "Calendário mensal",
+    prevMonth: "< Anterior",
+    nextMonth: "Próximo >",
+    legendLarge: "Promoção grande (prevista)",
+    legendMedium: "Promoção média",
+    legendSmall: "Promoção pequena",
+    legendPast: "Promoção passada",
+    salesListHeading: "Lista de promoções",
+    supportHeading: "Apoie o projeto",
+    supportText: "Se esta ferramenta foi útil ou o artigo foi interessante, considere me apoiar com um café.",
+    coffeeButton: "☕ Buy Me a Coffee",
+    footerCopy: "© 2026 Calendário de Promoções AliExpress | Datas, descontos e produtos podem mudar. Verifique o site oficial da AliExpress antes de comprar.",
+    footerDisclaimer: "Este site é uma ferramenta não oficial feita por fãs e não tem afiliação com a AliExpress ou suas empresas relacionadas.",
+    statusPredicted: "Prevista",
+    jstLabel: " (JST)",
+    dateRangeSeparator: " - ",
+    icsButton: "Adicionar ao Google Agenda (baixar ICS)",
+    scaleLarge: "Grande",
+    scaleMedium: "Média",
+    scaleSmall: "Pequena",
+    saleSuffix: " Promoção",
+    error: "Erro: não foi possível carregar os dados das promoções.",
+    saleNote: "Datas, descontos e produtos podem mudar. Verifique o site oficial da AliExpress antes de comprar.",
+    themeLight: "Mudar para modo claro",
+    themeDark: "Mudar para modo escuro",
+    icsSummarySuffix: " (AliExpress)",
+  },
+  ko: {
+    title: "알리익스프레스 세일 캘린더",
+    subtitle: "알리익스프레스 세일 일정을 일본 표준시(JST)로 표시합니다",
+    countdownHeading: "다음 세일까지의 카운트다운",
+    days: "일",
+    hours: "시간",
+    minutes: "분",
+    seconds: "초",
+    loading: "세일을 불러오는 중...",
+    noUpcoming: "현재 예정된 세일이 없습니다.",
+    nextSalePrefix: "다음: ",
+    ongoing: " (진행 중)",
+    calendarHeading: "월별 캘린더",
+    prevMonth: "< 이전",
+    nextMonth: "다음 >",
+    legendLarge: "대형 세일 (예상)",
+    legendMedium: "중형 세일",
+    legendSmall: "소형 세일",
+    legendPast: "지난 세일",
+    salesListHeading: "세일 목록",
+    supportHeading: "후원",
+    supportText: "이 도구가 도움이 되었거나 글이 흥미로웠다면 커피 한 잔으로 응원해 주시면 감사하겠습니다.",
+    coffeeButton: "☕ Buy Me a Coffee",
+    footerCopy: "© 2026 알리익스프레스 세일 캘린더 | 일정, 할인율, 대상 상품은 변경될 수 있습니다. 구매 전 알리익스프레스 공식 사이트에서 확인하세요.",
+    footerDisclaimer: "본 사이트는 비공식 팬 제작 도구이며 알리익스프레스 및 관련 회사와 관계가 없습니다.",
+    statusPredicted: "예상",
+    jstLabel: " (JST)",
+    dateRangeSeparator: " - ",
+    icsButton: "Google 캘린더에 추가 (ICS 다운로드)",
+    scaleLarge: "대형",
+    scaleMedium: "중형",
+    scaleSmall: "소형",
+    saleSuffix: " 세일",
+    error: "오류: 세일 데이터를 불러올 수 없습니다.",
+    saleNote: "일정, 할인율, 대상 상품은 변경될 수 있습니다. 구매 전 알리익스프레스 공식 사이트에서 확인하세요.",
+    themeLight: "라이트 모드로 전환",
+    themeDark: "다크 모드로 전환",
+    icsSummarySuffix: " (AliExpress)",
+  },
+  es: {
+    title: "Calendario de Ofertas de AliExpress",
+    subtitle: "Calendario de ofertas de AliExpress en hora estándar de Japón (JST)",
+    countdownHeading: "Cuenta regresiva para la próxima oferta",
+    days: "Días",
+    hours: "Horas",
+    minutes: "Min",
+    seconds: "Seg",
+    loading: "Cargando ofertas...",
+    noUpcoming: "Actualmente no hay ofertas programadas.",
+    nextSalePrefix: "Próxima: ",
+    ongoing: " (en curso)",
+    calendarHeading: "Calendario mensual",
+    prevMonth: "< Anterior",
+    nextMonth: "Siguiente >",
+    legendLarge: "Oferta grande (prevista)",
+    legendMedium: "Oferta mediana",
+    legendSmall: "Oferta pequeña",
+    legendPast: "Oferta pasada",
+    salesListHeading: "Lista de ofertas",
+    supportHeading: "Apoyo",
+    supportText: "Si esta herramienta te resultó útil o el artículo te pareció interesante, considera apoyarme con un café.",
+    coffeeButton: "☕ Buy Me a Coffee",
+    footerCopy: "© 2026 Calendario de Ofertas de AliExpress | Las fechas, descuentos y productos pueden cambiar. Verifica el sitio oficial de AliExpress antes de comprar.",
+    footerDisclaimer: "Este sitio es una herramienta no oficial creada por fans y no está afiliado a AliExpress ni a sus empresas relacionadas.",
+    statusPredicted: "Prevista",
+    jstLabel: " (JST)",
+    dateRangeSeparator: " - ",
+    icsButton: "Añadir a Google Calendar (descargar ICS)",
+    scaleLarge: "Grande",
+    scaleMedium: "Mediana",
+    scaleSmall: "Pequeña",
+    saleSuffix: " Oferta",
+    error: "Error: no se pudieron cargar los datos de las ofertas.",
+    saleNote: "Las fechas, descuentos y productos pueden cambiar. Verifica el sitio oficial de AliExpress antes de comprar.",
+    themeLight: "Cambiar a modo claro",
+    themeDark: "Cambiar a modo oscuro",
+    icsSummarySuffix: " (AliExpress)",
+  },
+  fr: {
+    title: "Calendrier des Soldes AliExpress",
+    subtitle: "Calendrier des soldes AliExpress en heure standard du Japon (JST)",
+    countdownHeading: "Compte à rebours avant la prochaine vente",
+    days: "Jours",
+    hours: "Heures",
+    minutes: "Min",
+    seconds: "Sec",
+    loading: "Chargement des soldes...",
+    noUpcoming: "Aucune vente n'est actuellement prévue.",
+    nextSalePrefix: "Prochaine : ",
+    ongoing: " (en cours)",
+    calendarHeading: "Calendrier mensuel",
+    prevMonth: "< Préc.",
+    nextMonth: "Suivant >",
+    legendLarge: "Grande vente (prévue)",
+    legendMedium: "Vente moyenne",
+    legendSmall: "Petite vente",
+    legendPast: "Vente passée",
+    salesListHeading: "Liste des ventes",
+    supportHeading: "Soutien",
+    supportText: "Si cet outil vous a été utile ou si l'article vous a intéressé, vous pouvez me soutenir avec un café.",
+    coffeeButton: "☕ Buy Me a Coffee",
+    footerCopy: "© 2026 Calendrier des Soldes AliExpress | Les dates, réductions et produits peuvent changer. Veuillez vérifier le site officiel d'AliExpress avant d'acheter.",
+    footerDisclaimer: "Ce site est un outil non officiel créé par des fans et n'est pas affilié à AliExpress ni à ses sociétés liées.",
+    statusPredicted: "Prévue",
+    jstLabel: " (JST)",
+    dateRangeSeparator: " - ",
+    icsButton: "Ajouter à Google Agenda (télécharger ICS)",
+    scaleLarge: "Grande",
+    scaleMedium: "Moyenne",
+    scaleSmall: "Petite",
+    saleSuffix: " Vente",
+    error: "Erreur : impossible de charger les données des ventes.",
+    saleNote: "Les dates, réductions et produits peuvent changer. Veuillez vérifier le site officiel d'AliExpress avant d'acheter.",
+    themeLight: "Passer en mode clair",
+    themeDark: "Passer en mode sombre",
+    icsSummarySuffix: " (AliExpress)",
+  },
 };
 
 function t(key) {
@@ -115,8 +271,17 @@ function detectLang() {
   if (SUPPORTED_LANGS.includes(urlLang)) return urlLang;
   const saved = localStorage.getItem(LANG_KEY);
   if (SUPPORTED_LANGS.includes(saved)) return saved;
-  const nav = (navigator.language || "ja").toLowerCase();
-  return nav.startsWith("ja") ? "ja" : "en";
+  return mapNavigatorLang(navigator.language);
+}
+
+function mapNavigatorLang(lang) {
+  const l = (lang || "").toLowerCase();
+  if (l.startsWith("ja")) return "ja";
+  if (l.startsWith("pt")) return "pt";
+  if (l.startsWith("ko")) return "ko";
+  if (l.startsWith("es")) return "es";
+  if (l.startsWith("fr")) return "fr";
+  return "en";
 }
 
 function applyI18n() {
@@ -157,20 +322,22 @@ function setLang(lang) {
 }
 
 function saleName(sale) {
-  if (currentLang === "en" && sale.name_en) return sale.name_en;
+  const key = "name_" + currentLang;
+  if (currentLang !== "ja" && sale[key]) return sale[key];
   return sale.name;
 }
 
 function saleNote(sale) {
-  if (currentLang === "en") return sale.note_en || t("saleNote");
+  const key = "note_" + currentLang;
+  if (currentLang !== "ja" && sale[key]) return sale[key];
   return sale.note || t("saleNote");
 }
 
 function scaleLabel(scale) {
   const map = {
-    "大型": { ja: "大型", en: "Large" },
-    "中規模": { ja: "中規模", en: "Medium" },
-    "小型": { ja: "小型", en: "Small" },
+    "大型": { ja: "大型", en: "Large", pt: "Grande", ko: "대형", es: "Grande", fr: "Grande" },
+    "中規模": { ja: "中規模", en: "Medium", pt: "Média", ko: "중형", es: "Mediana", fr: "Moyenne" },
+    "小型": { ja: "小型", en: "Small", pt: "Pequena", ko: "소형", es: "Pequeña", fr: "Petite" },
   };
   const entry = map[scale];
   return entry ? entry[currentLang] || entry.ja : scale;
@@ -216,23 +383,29 @@ async function init() {
   }
 }
 
+const LOCALE_MAP = { ja: "ja-JP", en: "en-US", pt: "pt-BR", ko: "ko-KR", es: "es-ES", fr: "fr-FR" };
+
+function currentLocale() {
+  return LOCALE_MAP[currentLang] || "en-US";
+}
+
 function formatDate(date) {
-  if (currentLang === "en") {
-    return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" }).format(date);
+  if (currentLang === "ja") {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}/${m}/${d}`;
   }
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}/${m}/${d}`;
+  return new Intl.DateTimeFormat(currentLocale(), { year: "numeric", month: "short", day: "numeric" }).format(date);
 }
 
 function formatMonth(date) {
-  if (currentLang === "en") {
-    return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long" }).format(date);
+  if (currentLang === "ja") {
+    const y = date.getFullYear();
+    const m = date.getMonth() + 1;
+    return `${y}年${m}月`;
   }
-  const y = date.getFullYear();
-  const m = date.getMonth() + 1;
-  return `${y}年${m}月`;
+  return new Intl.DateTimeFormat(currentLocale(), { year: "numeric", month: "long" }).format(date);
 }
 
 /* ---------- カウントダウン ---------- */
@@ -290,9 +463,15 @@ function renderCalendar() {
   const year = currentViewDate.getFullYear();
   const month = currentViewDate.getMonth();
 
-  const weekdays = currentLang === "en"
-    ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-    : ["日", "月", "火", "水", "木", "金", "土"];
+  const WEEKDAYS = {
+    ja: ["日", "月", "火", "水", "木", "金", "土"],
+    en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    pt: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    ko: ["일", "월", "화", "수", "목", "금", "토"],
+    es: ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+    fr: ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+  };
+  const weekdays = WEEKDAYS[currentLang] || WEEKDAYS.en;
   els.calendarGrid.innerHTML = "";
   weekdays.forEach((w) => {
     const div = document.createElement("div");
