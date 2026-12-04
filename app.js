@@ -542,7 +542,13 @@ function renderSalesList() {
   if (!els.salesList) return;
 
   const now = new Date();
-  const sorted = [...salesData].sort((a, b) => a.startDate - b.startDate);
+  const sorted = [...salesData].sort((a, b) => {
+    const aFuture = a.endDate > now;
+    const bFuture = b.endDate > now;
+    if (aFuture !== bFuture) return aFuture ? -1 : 1;
+    if (aFuture) return a.startDate - b.startDate;
+    return b.endDate - a.endDate;
+  });
 
   els.salesList.innerHTML = "";
 
