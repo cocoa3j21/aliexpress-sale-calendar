@@ -3,6 +3,7 @@
 const SALES_JSON_URL = "./sales.json";
 let salesData = [];
 let currentViewDate = new Date();
+let listFilter = "all";
 
 // DOM要素
 const els = {
@@ -44,6 +45,8 @@ const I18N = {
     legendSmall: "小型セール",
     legendPast: "過去のセール",
     salesListHeading: "セール一覧",
+    filterAll: "すべて",
+    filterPast: "過去",
     supportHeading: "投げ銭",
     supportText: "このツールが役に立った、あるいは記事が面白かったという方がいれば、投げ銭で応援していただけるとうれしいです。",
     coffeeButton: "☕ Buy Me a Coffee",
@@ -83,6 +86,8 @@ const I18N = {
     legendSmall: "Small Sale",
     legendPast: "Past Sale",
     salesListHeading: "Sale List",
+    filterAll: "All",
+    filterPast: "Past",
     supportHeading: "Support",
     supportText: "If this tool was helpful or the article was interesting, please consider supporting me with a coffee.",
     coffeeButton: "☕ Buy Me a Coffee",
@@ -122,6 +127,8 @@ const I18N = {
     legendSmall: "Promoção pequena",
     legendPast: "Promoção passada",
     salesListHeading: "Lista de promoções",
+    filterAll: "Todas",
+    filterPast: "Passadas",
     supportHeading: "Apoie o projeto",
     supportText: "Se esta ferramenta foi útil ou o artigo foi interessante, considere me apoiar com um café.",
     coffeeButton: "☕ Buy Me a Coffee",
@@ -161,6 +168,8 @@ const I18N = {
     legendSmall: "소형 세일",
     legendPast: "지난 세일",
     salesListHeading: "세일 목록",
+    filterAll: "전체",
+    filterPast: "지난",
     supportHeading: "후원",
     supportText: "이 도구가 도움이 되었거나 글이 흥미로웠다면 커피 한 잔으로 응원해 주시면 감사하겠습니다.",
     coffeeButton: "☕ Buy Me a Coffee",
@@ -200,6 +209,8 @@ const I18N = {
     legendSmall: "Oferta pequeña",
     legendPast: "Oferta pasada",
     salesListHeading: "Lista de ofertas",
+    filterAll: "Todas",
+    filterPast: "Pasadas",
     supportHeading: "Apoyo",
     supportText: "Si esta herramienta te resultó útil o el artículo te pareció interesante, considera apoyarme con un café.",
     coffeeButton: "☕ Buy Me a Coffee",
@@ -239,6 +250,8 @@ const I18N = {
     legendSmall: "Petite vente",
     legendPast: "Vente passée",
     salesListHeading: "Liste des ventes",
+    filterAll: "Toutes",
+    filterPast: "Passées",
     supportHeading: "Soutien",
     supportText: "Si cet outil vous a été utile ou si l'article vous a intéressé, vous pouvez me soutenir avec un café.",
     coffeeButton: "☕ Buy Me a Coffee",
@@ -349,9 +362,37 @@ function scaleKey(scale) {
 }
 
 // 初期化
+function syncListTabActive() {
+  document.querySelectorAll(".sales-tab").forEach((btn) => {
+    const active = btn.getAttribute("data-filter") === listFilter;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+}
+
+function initListTabs() {
+  document.querySelectorAll(".sales-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-filter");
+      if (!next || next === listFilter) return;
+      listFilter = next;
+      syncListTabActive();
+      renderSalesList();
+    });
+  });
+  syncListTabActive();
+}
+
+function matchesListFilter(sale, now) {
+  if (listFilter === "all") return true;
+  if (listFilter === "past") return sale.endDate <= now;
+  return scaleKey(sale.scale) === listFilter;
+}
+
 async function init() {
   initLang();
   initTheme();
+  initListTabs();
   try {
     const res = await fetch(SALES_JSON_URL);
     if (!res.ok) throw new Error("sales.json の読み込みに失敗しました");
@@ -550,9 +591,13 @@ function renderSalesList() {
     return b.endDate - a.endDate;
   });
 
+  syncListTabActive();
+
+  const filtered = sorted.filter((sale) => matchesListFilter(sale, now));
+
   els.salesList.innerHTML = "";
 
-  sorted.forEach((sale) => {
+  filtered.forEach((sale) => {
     const item = document.createElement("div");
     item.className = "sale-item " + (sale.endDate <= now ? "past" : "");
 

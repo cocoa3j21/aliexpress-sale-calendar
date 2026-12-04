@@ -271,6 +271,37 @@ h2 {
 .calendar-day .sale-dot.medium { background-color: var(--medium-color); }
 .calendar-day .sale-dot.small { background-color: var(--small-color); }
 .calendar-day .sale-dot.predicted { opacity: var(--predicted-opacity); }
+/* セール一覧フィルタータブ */
+.sales-list-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.sales-tab {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-sub);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sales-tab:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.sales-tab.active {
+  background: var(--status-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* セール一覧 */
 .sale-item {
   display: flex;

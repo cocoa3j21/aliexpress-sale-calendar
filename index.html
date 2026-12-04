@@ -68,6 +68,13 @@
   <!-- セール一覧 -->
   <section class="sales-list-section">
     <h2 data-i18n="salesListHeading">セール一覧</h2>
+    <div class="sales-list-tabs" role="tablist" aria-label="セール一覧フィルター">
+      <button type="button" class="sales-tab active" role="tab" data-filter="all" data-i18n="filterAll" aria-selected="true">すべて</button>
+      <button type="button" class="sales-tab" role="tab" data-filter="large" data-i18n="scaleLarge" aria-selected="false">大型</button>
+      <button type="button" class="sales-tab" role="tab" data-filter="medium" data-i18n="scaleMedium" aria-selected="false">中規模</button>
+      <button type="button" class="sales-tab" role="tab" data-filter="small" data-i18n="scaleSmall" aria-selected="false">小型</button>
+      <button type="button" class="sales-tab" role="tab" data-filter="past" data-i18n="filterPast" aria-selected="false">過去</button>
+    </div>
     <div class="sales-list" id="sales-list"></div>
   </section>
 
