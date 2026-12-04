@@ -1,0 +1,58 @@
+name: Sales diff report
+
+on:
+  schedule:
+    # 毎週月曜 03:00 UTC = 12:00 JST
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      campaign_url:
+        description: AliExpress official campaign page URL
+        required: true
+        default: "https://www.aliexpress.com/s/wiki-ssr/article/aliexpress-sales-calendar"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-diff:
+    runs-on: ubuntu-latest
+    env:
+      CAMPAIGN_URL: ${{ github.event.inputs.campaign_url || 'https://www.aliexpress.com/s/wiki-ssr/article/aliexpress-sales-calendar' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare sales.json with campaign page
+        id: diff
+        run: |
+          set +e
+          python3 scripts/check_sales_diff.py "$CAMPAIGN_URL" > sales-diff-report.md
+          code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          cat sales-diff-report.md
+          exit 0
+
+      - name: Upload diff report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sales-diff-report
+          path: sales-diff-report.md
+          if-no-files-found: error
+
+      - name: Create issue when diff detected
+        if: steps.diff.outputs.exit_code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="sales.json 差分提案 ($(date -u +%Y-%m-%d))"
+          gh issue create \
+            --title "$title" \
+            --body-file sales-diff-report.md
+
+      - name: Fail workflow on fetch error
+        if: steps.diff.outputs.exit_code == '2'
+        run: |
+          echo "::error::Campaign page fetch failed. See sales-diff-report.md in job artifacts/logs."
+          exit 1
