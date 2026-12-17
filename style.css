@@ -279,11 +279,24 @@ h2 {
   border-color: color-mix(in srgb, var(--small-color) 45%, var(--border-color));
 }
 
+/* マーカーは絶対配置にして、日付番号の位置を全セルで揃える */
+.day-markers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+  pointer-events: none;
+}
+
 .calendar-day .sale-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  margin-top: 4px;
   opacity: 0.9;
 }
 
@@ -299,7 +312,6 @@ h2 {
 }
 
 .sale-end-tag {
-  margin-top: 2px;
   padding: 0 0.35em;
   border-radius: 3px;
   font-size: 0.62rem;
@@ -594,13 +606,22 @@ footer {
   .calendar-day .sale-dot {
     width: 6px;
     height: 6px;
-    margin-top: 2px;
+  }
+
+  .day-markers {
+    bottom: 2px;
+    gap: 1px;
+  }
+
+  /* モバイルは高さが足りないので、最終日はドットを省いてタグだけにする */
+  .day-markers:has(.sale-end-tag) .sale-dot {
+    display: none;
   }
 
   .sale-end-tag {
-    margin-top: 1px;
     padding: 0 0.2em;
     font-size: 0.5rem;
+    line-height: 1.25;
   }
 
   .sale-item {

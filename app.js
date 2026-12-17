@@ -618,17 +618,22 @@ function renderCalendar() {
         .map((s) => saleName(s) + " " + formatDate(s.startDate) + t("dateRangeSeparator").trim() + formatDate(s.endDate))
         .join("\n");
 
+      const markers = document.createElement("span");
+      markers.className = "day-markers";
+
       const dot = document.createElement("span");
       dot.className = "sale-dot " + topKey + " predicted";
-      div.appendChild(dot);
+      markers.appendChild(dot);
 
       const ending = salesOnDay.find((s) => isSameDay(s.endDate, cellDate));
       if (ending) {
         const tag = document.createElement("span");
         tag.className = "sale-end-tag " + scaleKey(ending.scale);
         tag.textContent = t("lastDay");
-        div.appendChild(tag);
+        markers.appendChild(tag);
       }
+
+      div.appendChild(markers);
     }
 
     els.calendarGrid.appendChild(div);
