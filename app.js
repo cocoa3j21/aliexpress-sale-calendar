@@ -56,6 +56,8 @@ const I18N = {
     jstLabel: "（日本時間）",
     dateRangeSeparator: " 〜 ",
     icsButton: "Googleカレンダーに追加（ICSダウンロード）",
+    venueLink: "セール会場を見る",
+    searchLink: "AliExpressで探す",
     scaleLarge: "大型",
     scaleMedium: "中規模",
     scaleSmall: "小型",
@@ -97,6 +99,8 @@ const I18N = {
     jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Add to Google Calendar (Download ICS)",
+    venueLink: "View sale venue",
+    searchLink: "Search on AliExpress",
     scaleLarge: "Large",
     scaleMedium: "Medium",
     scaleSmall: "Small",
@@ -138,6 +142,8 @@ const I18N = {
     jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Adicionar ao Google Agenda (baixar ICS)",
+    venueLink: "Ver a promoção",
+    searchLink: "Buscar na AliExpress",
     scaleLarge: "Grande",
     scaleMedium: "Média",
     scaleSmall: "Pequena",
@@ -179,6 +185,8 @@ const I18N = {
     jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Google 캘린더에 추가 (ICS 다운로드)",
+    venueLink: "세일 페이지 보기",
+    searchLink: "알리에서 검색",
     scaleLarge: "대형",
     scaleMedium: "중형",
     scaleSmall: "소형",
@@ -220,6 +228,8 @@ const I18N = {
     jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Añadir a Google Calendar (descargar ICS)",
+    venueLink: "Ver la oferta",
+    searchLink: "Buscar en AliExpress",
     scaleLarge: "Grande",
     scaleMedium: "Mediana",
     scaleSmall: "Pequeña",
@@ -261,6 +271,8 @@ const I18N = {
     jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Ajouter à Google Agenda (télécharger ICS)",
+    venueLink: "Voir la vente",
+    searchLink: "Rechercher sur AliExpress",
     scaleLarge: "Grande",
     scaleMedium: "Moyenne",
     scaleSmall: "Petite",
@@ -359,6 +371,26 @@ function scaleLabel(scale) {
 function scaleKey(scale) {
   const map = { "大型": "large", "中規模": "medium", "小型": "small" };
   return map[scale] || "small";
+}
+
+/* ---------- AliExpress へのリンク ---------- */
+const ALIEXPRESS_SEARCH_URL = "https://www.aliexpress.com/wholesale";
+
+function safeHttpUrl(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : null;
+}
+
+// url が未設定の予測セールは、英語名（無ければ原名）での検索ページにフォールバックする
+function saleLink(sale) {
+  const venue = safeHttpUrl(sale.url);
+  if (venue) return { href: venue, label: t("venueLink") };
+  const keyword = (sale.name_en || sale.name || "").trim();
+  const href = keyword
+    ? ALIEXPRESS_SEARCH_URL + "?SearchText=" + encodeURIComponent(keyword)
+    : "https://www.aliexpress.com/";
+  return { href, label: t("searchLink") };
 }
 
 // 初期化
@@ -604,6 +636,7 @@ function renderSalesList() {
     const scaleClass = "scale-" + scaleKey(sale.scale);
     const startStr = formatDate(sale.startDate);
     const endStr = formatDate(sale.endDate);
+    const link = saleLink(sale);
 
     item.innerHTML =
       '<div class="sale-header">' +
@@ -613,7 +646,13 @@ function renderSalesList() {
       "</div>" +
       '<div class="sale-date">' + startStr + t("dateRangeSeparator") + endStr + escapeHtml(t("jstLabel")) + "</div>" +
       '<div class="sale-note">' + escapeHtml(saleNote(sale)) + "</div>" +
-      '<button class="ics-button" data-id="' + sale.id + '">' + escapeHtml(t("icsButton")) + "</button>";
+      '<div class="sale-actions">' +
+      '<a class="sale-link" href="' + escapeHtml(link.href) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="sale-link-icon" aria-hidden="true">↗</span>' +
+      "<span>" + escapeHtml(link.label) + "</span>" +
+      "</a>" +
+      '<button class="ics-button" data-id="' + escapeHtml(sale.id) + '">' + escapeHtml(t("icsButton")) + "</button>" +
+      "</div>";
 
     els.salesList.appendChild(item);
   });

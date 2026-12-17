@@ -375,9 +375,14 @@ h2 {
   margin-top: 0.25rem;
 }
 
+.sale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .ics-button {
-  margin-top: 0.5rem;
-  align-self: flex-start;
   background: var(--accent);
   color: var(--today-text);
   border: none;
@@ -386,8 +391,6 @@ h2 {
   font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
-  width: auto;
-  max-width: 260px;
 }
 
 .ics-button:hover {
@@ -396,6 +399,39 @@ h2 {
 
 .ics-button:active {
   transform: scale(0.98);
+}
+
+.sale-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sale-link:hover {
+  background: var(--status-bg);
+}
+
+.sale-link:active {
+  transform: scale(0.98);
+}
+
+.sale-link-icon {
+  font-size: 0.85em;
+}
+
+.sale-link:focus-visible,
+.ics-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* レジェンド */
@@ -517,9 +553,15 @@ footer {
     gap: 0.4rem;
   }
 
-  .ics-button {
+  .sale-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ics-button,
+  .sale-link {
     width: 100%;
-    max-width: none;
+    justify-content: center;
     padding: 0.5rem 0.8rem;
     font-size: 0.85rem;
   }
