@@ -157,6 +157,11 @@ h2 {
   flex-wrap: wrap;
 }
 
+/* 予定されているセールが無いときは数値ボックスを隠す */
+.countdown.is-hidden {
+  display: none;
+}
+
 .countdown-item {
   text-align: center;
   background: var(--countdown-bg);

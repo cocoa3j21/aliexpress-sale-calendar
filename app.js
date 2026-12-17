@@ -7,6 +7,8 @@ let listFilter = "all";
 
 // DOM要素
 const els = {
+  countdownWrap: document.getElementById("countdown"),
+  countdownHeading: document.getElementById("countdown-heading"),
   days: document.getElementById("days"),
   hours: document.getElementById("hours"),
   minutes: document.getElementById("minutes"),
@@ -36,8 +38,9 @@ const I18N = {
     loading: "セールを読み込んでいます...",
     noUpcoming: "現在、予定されているセールはありません。",
     nextSalePrefix: "次: ",
-    ongoing: "（開催中）",
-    ongoingLastDay: "（開催中・最終日）",
+    countdownHeadingOngoing: "開催中セールの終了までのカウントダウン",
+    endsInPrefix: "終了まで: ",
+    lastDaySuffix: "（最終日）",
     lastDay: "最終日",
     calendarHeading: "月別カレンダー",
     prevMonth: "< 前月",
@@ -81,8 +84,9 @@ const I18N = {
     loading: "Loading sales...",
     noUpcoming: "There are currently no upcoming sales.",
     nextSalePrefix: "Next: ",
-    ongoing: " (ongoing)",
-    ongoingLastDay: " (ongoing · last day)",
+    countdownHeadingOngoing: "Countdown to the End of the Ongoing Sale",
+    endsInPrefix: "Ends in: ",
+    lastDaySuffix: " (last day)",
     lastDay: "Last day",
     calendarHeading: "Monthly Calendar",
     prevMonth: "< Prev",
@@ -126,8 +130,9 @@ const I18N = {
     loading: "Carregando promoções...",
     noUpcoming: "No momento, não há promoções programadas.",
     nextSalePrefix: "Próxima: ",
-    ongoing: " (em andamento)",
-    ongoingLastDay: " (em andamento · último dia)",
+    countdownHeadingOngoing: "Contagem regressiva até o fim da promoção em andamento",
+    endsInPrefix: "Termina em: ",
+    lastDaySuffix: " (último dia)",
     lastDay: "Último dia",
     calendarHeading: "Calendário mensal",
     prevMonth: "< Anterior",
@@ -171,8 +176,9 @@ const I18N = {
     loading: "세일을 불러오는 중...",
     noUpcoming: "현재 예정된 세일이 없습니다.",
     nextSalePrefix: "다음: ",
-    ongoing: " (진행 중)",
-    ongoingLastDay: " (진행 중 · 마지막 날)",
+    countdownHeadingOngoing: "진행 중인 세일 종료까지의 카운트다운",
+    endsInPrefix: "종료까지: ",
+    lastDaySuffix: " (마지막 날)",
     lastDay: "마지막 날",
     calendarHeading: "월별 캘린더",
     prevMonth: "< 이전",
@@ -216,8 +222,9 @@ const I18N = {
     loading: "Cargando ofertas...",
     noUpcoming: "Actualmente no hay ofertas programadas.",
     nextSalePrefix: "Próxima: ",
-    ongoing: " (en curso)",
-    ongoingLastDay: " (en curso · último día)",
+    countdownHeadingOngoing: "Cuenta regresiva hasta el fin de la oferta en curso",
+    endsInPrefix: "Termina en: ",
+    lastDaySuffix: " (último día)",
     lastDay: "Último día",
     calendarHeading: "Calendario mensual",
     prevMonth: "< Anterior",
@@ -261,8 +268,9 @@ const I18N = {
     loading: "Chargement des soldes...",
     noUpcoming: "Aucune vente n'est actuellement prévue.",
     nextSalePrefix: "Prochaine : ",
-    ongoing: " (en cours)",
-    ongoingLastDay: " (en cours · dernier jour)",
+    countdownHeadingOngoing: "Compte à rebours jusqu'à la fin de la vente en cours",
+    endsInPrefix: "Se termine dans : ",
+    lastDaySuffix: " (dernier jour)",
     lastDay: "Dernier jour",
     calendarHeading: "Calendrier mensuel",
     prevMonth: "< Préc.",
@@ -506,13 +514,13 @@ function renderCountdown() {
     .sort((a, b) => a.startDate - b.startDate);
 
   if (upcoming.length === 0) {
-    if (els.days) els.days.textContent = "00";
-    if (els.hours) els.hours.textContent = "00";
-    if (els.minutes) els.minutes.textContent = "00";
-    if (els.seconds) els.seconds.textContent = "00";
+    if (els.countdownWrap) els.countdownWrap.classList.add("is-hidden");
+    if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeading");
     if (els.nextSaleName) els.nextSaleName.textContent = t("noUpcoming");
     return;
   }
+
+  if (els.countdownWrap) els.countdownWrap.classList.remove("is-hidden");
 
   const next = upcoming[0];
   const diffMs = next.startDate - now;
@@ -523,10 +531,12 @@ function renderCountdown() {
       renderCountdown();
       return;
     }
+    if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeadingOngoing");
     const isLastDay = isSameDay(next.endDate, now);
-    showDiff(diffEnd, saleName(next) + t(isLastDay ? "ongoingLastDay" : "ongoing"));
+    showDiff(diffEnd, t("endsInPrefix") + saleName(next) + (isLastDay ? t("lastDaySuffix") : ""));
   } else {
-    showDiff(diffMs, saleName(next));
+    if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeading");
+    showDiff(diffMs, t("nextSalePrefix") + saleName(next));
   }
 }
 
@@ -541,7 +551,7 @@ function showDiff(diffMs, label) {
   if (els.hours) els.hours.textContent = pad2(hours);
   if (els.minutes) els.minutes.textContent = pad2(minutes);
   if (els.seconds) els.seconds.textContent = pad2(seconds);
-  if (els.nextSaleName) els.nextSaleName.textContent = t("nextSalePrefix") + label;
+  if (els.nextSaleName) els.nextSaleName.textContent = label;
 }
 /* ---------- カレンダー ---------- */
 
