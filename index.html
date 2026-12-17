@@ -13,18 +13,14 @@
 
   <header>
     <div class="header-controls">
-      <select id="lang-select" class="lang-select" aria-label="Language">
-        <option value="ja">日本語</option>
-        <option value="en">English</option>
-        <option value="pt">Português (Brasil)</option>
-        <option value="ko">한국어</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-      </select>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライトモードに切り替え" title="ライトモードに切り替え">☀️</button>
     </div>
     <h1 data-i18n="title">アリエク セールカレンダー</h1>
     <p class="subtitle" data-i18n="subtitle">AliExpress（アリエク）のセール日程を日本時間で表示します</p>
+    <div class="lang-picker">
+      <span class="lang-picker-label" data-i18n="languageLabel">表示言語</span>
+      <div class="lang-options" id="lang-options" role="group" aria-label="表示言語"></div>
+    </div>
   </header>
 
   <!-- カウントダウン -->
@@ -65,6 +61,8 @@
       <span class="legend-item medium predicted"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="legendMedium">中規模セール</span></span>
       <span class="legend-item small predicted"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="legendSmall">小型セール</span></span>
       <span class="legend-item past"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="legendPast">過去のセール</span></span>
+      <span class="legend-item"><span class="legend-badge start" data-i18n="startDay">開始日</span></span>
+      <span class="legend-item"><span class="legend-badge end" data-i18n="lastDay">最終日</span></span>
     </div>
   </section>
 

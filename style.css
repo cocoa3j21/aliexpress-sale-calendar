@@ -82,19 +82,68 @@ header {
   gap: 0.5rem;
 }
 
-.lang-select {
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
-  border-radius: 8px;
-  padding: 0.5rem 0.5rem;
-  cursor: pointer;
-  font-size: 0.85rem;
-  line-height: 1;
-  transition: background 0.2s, border-color 0.2s;
+/* 表示言語ピッカー（ヘッダー内、現在選択中を強調） */
+.lang-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
 }
-.lang-select:hover {
+
+.lang-picker-label {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  letter-spacing: 0.02em;
+}
+
+.lang-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.lang-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-sub);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.lang-option:hover {
   border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.lang-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 選択中の言語だけ塗りを反転させて✓を付ける */
+.lang-option[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--today-text);
+  font-weight: 700;
+}
+
+.lang-option .lang-check {
+  display: none;
+}
+
+.lang-option[aria-pressed="true"] .lang-check {
+  display: inline;
 }
 
 /* テーマ切り替えボタン */
@@ -296,9 +345,17 @@ h2 {
   opacity: 1;
 }
 
-.calendar-day.in-sale.ended:not(.today) .sale-end-tag {
+.calendar-day.in-sale.ended:not(.today) .sale-day-tag {
   background-color: var(--text-sub);
   color: var(--bg-color);
+  border-color: var(--text-sub);
+}
+
+/* 終了済みの開始日だけ淡いグレーの縁取りにして、最終日（濃いグレー）と分ける */
+.calendar-day.in-sale.ended:not(.today) .sale-day-tag.start {
+  background-color: color-mix(in srgb, var(--text-sub) 18%, var(--card-bg));
+  border-color: var(--text-sub);
+  color: var(--text-main);
 }
 
 /* マーカーは絶対配置にして、日付番号の位置を全セルで揃える */.day-markers {
@@ -332,32 +389,70 @@ h2 {
   background-color: var(--today-text);
 }
 
-.sale-end-tag {
+/* 開始日・最終日バッジは日付番号の直下に絶対配置（番号の位置を動かさない） */
+.day-tags {
   position: absolute;
   top: calc(50% + 0.8rem);
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  max-width: calc(100% - 4px);
+  pointer-events: none;
+}
+
+.sale-day-tag {
   width: max-content;
+  max-width: 100%;
   padding: 0 0.35em;
+  border: 1px solid transparent;
   border-radius: 3px;
   font-size: 0.62rem;
   font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
-  max-width: calc(100% - 4px);
   overflow: hidden;
   text-overflow: ellipsis;
-  pointer-events: none;
   color: var(--badge-text);
 }
 
-.sale-end-tag.large { background-color: var(--large-color); }
-.sale-end-tag.medium { background-color: var(--medium-color); }
-.sale-end-tag.small { background-color: var(--small-color); }
+.sale-day-tag.large { background-color: var(--large-color); }
+.sale-day-tag.medium { background-color: var(--medium-color); }
+.sale-day-tag.small { background-color: var(--small-color); }
 
-.calendar-day.today .sale-end-tag {
+/* 開始日は同色の淡い背景＋色文字＋縁取り、最終日は濃い塗りで強弱をつける */
+.sale-day-tag.start.large {
+  background-color: color-mix(in srgb, var(--large-color) 26%, var(--card-bg));
+  border: 1px solid var(--large-color);
+  color: color-mix(in srgb, var(--large-color) 70%, var(--text-main));
+}
+.sale-day-tag.start.medium {
+  background-color: color-mix(in srgb, var(--medium-color) 26%, var(--card-bg));
+  border: 1px solid var(--medium-color);
+  color: color-mix(in srgb, var(--medium-color) 75%, var(--text-main));
+}
+.sale-day-tag.start.small {
+  background-color: color-mix(in srgb, var(--small-color) 22%, var(--card-bg));
+  border: 1px solid var(--small-color);
+  color: var(--text-main);
+}
+
+.calendar-day.today .sale-day-tag {
   background-color: var(--today-text);
   color: var(--accent);
+}
+
+/* 今日のセルでも開始日（淡）と最終日（濃）を分けられるようにする */
+.calendar-day.today .sale-day-tag.start {
+  background-color: color-mix(in srgb, var(--today-text) 25%, var(--accent));
+  color: var(--today-text);
+}
+
+/* 開始日と最終日が重なった日はバッジを縦に積むので、ドットとの衝突を避けて消す */
+.calendar-day:has(.sale-day-tag ~ .sale-day-tag) .sale-dot {
+  display: none;
 }
 /* セール一覧フィルタータブ */
 .sales-list-tabs {
@@ -555,6 +650,27 @@ h2 {
   border: 1.5px solid var(--text-sub);
 }
 
+/* 開始日・最終日バッジの見本 */
+.legend-badge {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.legend-badge.start {
+  background-color: color-mix(in srgb, var(--accent) 26%, var(--card-bg));
+  color: color-mix(in srgb, var(--accent) 70%, var(--text-main));
+}
+
+.legend-badge.end {
+  background-color: var(--accent);
+  color: var(--today-text);
+}
+
 /* 投げ銭 */
 .coffee-section {
   text-align: center;
@@ -644,16 +760,31 @@ footer {
     gap: 1px;
   }
 
-  /* モバイルは高さが足りないので、最終日はドットを省いてタグだけにする */
-  .calendar-day:has(.sale-end-tag) .sale-dot {
+  /* モバイルは高さが足りないので、境界日はドットを省いてタグだけにする */
+  .calendar-day:has(.sale-day-tag) .sale-dot {
     display: none;
   }
 
-  .sale-end-tag {
+  .day-tags {
     top: calc(50% + 0.62rem);
+  }
+
+  .sale-day-tag {
     padding: 0 0.2em;
     font-size: 0.5rem;
     line-height: 1.25;
+  }
+
+  /* モバイルは2段積みが収まらないので、境界日が重なる日は最終日だけ残す */
+  .calendar-day:has(.sale-day-tag ~ .sale-day-tag) .sale-day-tag.start {
+    display: none;
+  }
+
+  /* 単日セールの合成ラベルは文字数が多いのでさらに縮める */
+  .sale-day-tag.both {
+    padding: 0 0.1em;
+    font-size: 0.46rem;
+    letter-spacing: -0.02em;
   }
 
   .sale-item {
@@ -692,9 +823,22 @@ footer {
     gap: 0.4rem;
   }
 
-  .lang-select {
-    font-size: 0.8rem;
-    padding: 0.4rem;
+  .lang-picker {
+    margin-top: 0.6rem;
+    gap: 0.35rem;
+  }
+
+  .lang-picker-label {
+    font-size: 0.7rem;
+  }
+
+  .lang-options {
+    gap: 0.25rem;
+  }
+
+  .lang-option {
+    font-size: 0.7rem;
+    padding: 0.22rem 0.45rem;
   }
 
   .theme-toggle {

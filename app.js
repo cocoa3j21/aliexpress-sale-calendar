@@ -42,6 +42,9 @@ const I18N = {
     endsInPrefix: "終了まで: ",
     endsToday: "本日終了",
     lastDay: "最終日",
+    startDay: "開始日",
+    startEndDay: "開始・終了",
+    languageLabel: "表示言語",
     calendarHeading: "月別カレンダー",
     prevMonth: "< 前月",
     nextMonth: "次月 >",
@@ -88,6 +91,9 @@ const I18N = {
     endsInPrefix: "Ends in: ",
     endsToday: "ends today",
     lastDay: "Last day",
+    startDay: "First day",
+    startEndDay: "First / last day",
+    languageLabel: "Language",
     calendarHeading: "Monthly Calendar",
     prevMonth: "< Prev",
     nextMonth: "Next >",
@@ -134,6 +140,9 @@ const I18N = {
     endsInPrefix: "Termina em: ",
     endsToday: "termina hoje",
     lastDay: "Último dia",
+    startDay: "Primeiro dia",
+    startEndDay: "Primeiro / último dia",
+    languageLabel: "Idioma",
     calendarHeading: "Calendário mensal",
     prevMonth: "< Anterior",
     nextMonth: "Próximo >",
@@ -180,6 +189,9 @@ const I18N = {
     endsInPrefix: "종료까지: ",
     endsToday: "오늘 종료",
     lastDay: "마지막 날",
+    startDay: "시작일",
+    startEndDay: "시작·종료",
+    languageLabel: "표기 언어",
     calendarHeading: "월별 캘린더",
     prevMonth: "< 이전",
     nextMonth: "다음 >",
@@ -226,6 +238,9 @@ const I18N = {
     endsInPrefix: "Termina en: ",
     endsToday: "termina hoy",
     lastDay: "Último día",
+    startDay: "Primer día",
+    startEndDay: "Primero / último día",
+    languageLabel: "Idioma",
     calendarHeading: "Calendario mensual",
     prevMonth: "< Anterior",
     nextMonth: "Siguiente >",
@@ -272,6 +287,9 @@ const I18N = {
     endsInPrefix: "Se termine dans : ",
     endsToday: "se termine aujourd'hui",
     lastDay: "Dernier jour",
+    startDay: "Premier jour",
+    startEndDay: "Premier / dernier jour",
+    languageLabel: "Langue affichée",
     calendarHeading: "Calendrier mensuel",
     prevMonth: "< Préc.",
     nextMonth: "Suivant >",
@@ -338,14 +356,55 @@ function applyI18n() {
   });
 }
 
+const LANG_NAMES = {
+  ja: "日本語",
+  en: "English",
+  pt: "Português",
+  ko: "한국어",
+  es: "Español",
+  fr: "Français",
+};
+
 function initLang() {
   currentLang = detectLang();
   applyI18n();
-  const sel = document.getElementById("lang-select");
-  if (sel) {
-    sel.value = currentLang;
-    sel.addEventListener("change", () => setLang(sel.value));
-  }
+  buildLangPicker();
+}
+
+// 言語ピッカー（現在選択中を目で分かるよう pill で並べる）
+function buildLangPicker() {
+  const box = document.getElementById("lang-options");
+  if (!box) return;
+  box.innerHTML = "";
+  SUPPORTED_LANGS.forEach((code) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lang-option";
+    btn.dataset.lang = code;
+    const mark = document.createElement("span");
+    mark.className = "lang-check";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = "✓";
+    const label = document.createElement("span");
+    label.className = "lang-name";
+    label.textContent = LANG_NAMES[code] || code;
+    btn.appendChild(mark);
+    btn.appendChild(label);
+    btn.addEventListener("click", () => setLang(code));
+    box.appendChild(btn);
+  });
+  updateLangPicker();
+}
+
+function updateLangPicker() {
+  const box = document.getElementById("lang-options");
+  if (box) box.setAttribute("aria-label", t("languageLabel"));
+  document.querySelectorAll(".lang-option").forEach((btn) => {
+    const active = btn.dataset.lang === currentLang;
+    btn.setAttribute("aria-pressed", String(active));
+    if (active) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
+  });
 }
 
 function setLang(lang) {
@@ -360,6 +419,7 @@ function setLang(lang) {
     /* URL 更新に非対応の環境ではスキップ */
   }
   applyI18n();
+  updateLangPicker();
   updateThemeButton();
   renderCountdown();
   renderCalendar();
@@ -503,6 +563,14 @@ function formatMonth(date) {
 
 function isSameDay(a, b) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+// カレンダーセルの境界日バッジ（kind: "start" = 開始日 / "" = 最終日）
+function makeDayTag(text, scaleClass, kind) {
+  const tag = document.createElement("span");
+  tag.className = "sale-day-tag " + scaleClass + (kind ? " " + kind : "");
+  tag.textContent = text;
+  return tag;
 }
 
 function formatShortDate(date) {
@@ -662,11 +730,19 @@ function renderCalendar() {
       markers.className = "day-markers";
 
       const ending = salesOnDay.find((s) => isSameDay(s.endDate, cellDate));
-      if (ending) {
-        const tag = document.createElement("span");
-        tag.className = "sale-end-tag " + scaleKey(ending.scale);
-        tag.textContent = t("lastDay");
-        div.appendChild(tag);
+      const starting = salesOnDay.find((s) => isSameDay(s.startDate, cellDate));
+      if (ending || starting) {
+        const tags = document.createElement("span");
+        tags.className = "day-tags";
+
+        if (starting && starting === ending) {
+          tags.appendChild(makeDayTag(t("startEndDay"), scaleKey(starting.scale), "both"));
+        } else {
+          if (starting) tags.appendChild(makeDayTag(t("startDay"), scaleKey(starting.scale), "start"));
+          if (ending) tags.appendChild(makeDayTag(t("lastDay"), scaleKey(ending.scale), ""));
+        }
+
+        div.appendChild(tags);
       }
 
       const dot = document.createElement("span");
