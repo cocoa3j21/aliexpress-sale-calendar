@@ -37,6 +37,8 @@ const I18N = {
     noUpcoming: "現在、予定されているセールはありません。",
     nextSalePrefix: "次: ",
     ongoing: "（開催中）",
+    ongoingLastDay: "（開催中・最終日）",
+    lastDay: "最終日",
     calendarHeading: "月別カレンダー",
     prevMonth: "< 前月",
     nextMonth: "次月 >",
@@ -80,6 +82,8 @@ const I18N = {
     noUpcoming: "There are currently no upcoming sales.",
     nextSalePrefix: "Next: ",
     ongoing: " (ongoing)",
+    ongoingLastDay: " (ongoing · last day)",
+    lastDay: "Last day",
     calendarHeading: "Monthly Calendar",
     prevMonth: "< Prev",
     nextMonth: "Next >",
@@ -123,6 +127,8 @@ const I18N = {
     noUpcoming: "No momento, não há promoções programadas.",
     nextSalePrefix: "Próxima: ",
     ongoing: " (em andamento)",
+    ongoingLastDay: " (em andamento · último dia)",
+    lastDay: "Último dia",
     calendarHeading: "Calendário mensal",
     prevMonth: "< Anterior",
     nextMonth: "Próximo >",
@@ -166,6 +172,8 @@ const I18N = {
     noUpcoming: "현재 예정된 세일이 없습니다.",
     nextSalePrefix: "다음: ",
     ongoing: " (진행 중)",
+    ongoingLastDay: " (진행 중 · 마지막 날)",
+    lastDay: "마지막 날",
     calendarHeading: "월별 캘린더",
     prevMonth: "< 이전",
     nextMonth: "다음 >",
@@ -209,6 +217,8 @@ const I18N = {
     noUpcoming: "Actualmente no hay ofertas programadas.",
     nextSalePrefix: "Próxima: ",
     ongoing: " (en curso)",
+    ongoingLastDay: " (en curso · último día)",
+    lastDay: "Último día",
     calendarHeading: "Calendario mensual",
     prevMonth: "< Anterior",
     nextMonth: "Siguiente >",
@@ -252,6 +262,8 @@ const I18N = {
     noUpcoming: "Aucune vente n'est actuellement prévue.",
     nextSalePrefix: "Prochaine : ",
     ongoing: " (en cours)",
+    ongoingLastDay: " (en cours · dernier jour)",
+    lastDay: "Dernier jour",
     calendarHeading: "Calendrier mensuel",
     prevMonth: "< Préc.",
     nextMonth: "Suivant >",
@@ -481,6 +493,10 @@ function formatMonth(date) {
   return new Intl.DateTimeFormat(currentLocale(), { year: "numeric", month: "long" }).format(date);
 }
 
+function isSameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
 /* ---------- カウントダウン ---------- */
 
 function renderCountdown() {
@@ -507,7 +523,8 @@ function renderCountdown() {
       renderCountdown();
       return;
     }
-    showDiff(diffEnd, saleName(next) + t("ongoing"));
+    const isLastDay = isSameDay(next.endDate, now);
+    showDiff(diffEnd, saleName(next) + t(isLastDay ? "ongoingLastDay" : "ongoing"));
   } else {
     showDiff(diffMs, saleName(next));
   }
@@ -573,7 +590,11 @@ function renderCalendar() {
 
     const div = document.createElement("div");
     div.className = "calendar-day";
-    div.textContent = d;
+
+    const num = document.createElement("span");
+    num.className = "calendar-day-num";
+    num.textContent = d;
+    div.appendChild(num);
 
     if (cellDate.getTime() === today.getTime()) div.classList.add("today");
     if (cellDate < today) div.classList.add("past");
@@ -590,10 +611,24 @@ function renderCalendar() {
       const scaleOrder = { 大型: 3, 中規模: 2, 小型: 1 };
       salesOnDay.sort((a, b) => (scaleOrder[b.scale] || 0) - (scaleOrder[a.scale] || 0));
       const top = salesOnDay[0];
+      const topKey = scaleKey(top.scale);
+
+      div.classList.add("in-sale", topKey);
+      div.title = salesOnDay
+        .map((s) => saleName(s) + " " + formatDate(s.startDate) + t("dateRangeSeparator").trim() + formatDate(s.endDate))
+        .join("\n");
 
       const dot = document.createElement("span");
-      dot.className = "sale-dot " + scaleKey(top.scale) + " predicted";
+      dot.className = "sale-dot " + topKey + " predicted";
       div.appendChild(dot);
+
+      const ending = salesOnDay.find((s) => isSameDay(s.endDate, cellDate));
+      if (ending) {
+        const tag = document.createElement("span");
+        tag.className = "sale-end-tag " + scaleKey(ending.scale);
+        tag.textContent = t("lastDay");
+        div.appendChild(tag);
+      }
     }
 
     els.calendarGrid.appendChild(div);

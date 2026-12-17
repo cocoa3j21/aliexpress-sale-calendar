@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>アリエク セールカレンダー</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -58,10 +61,10 @@
     </div>
     <div class="calendar-grid" id="calendar-grid"></div>
     <div class="calendar-legend">
-      <span class="legend-item large predicted" data-i18n="legendLarge">大型セール（予想）</span>
-      <span class="legend-item medium" data-i18n="legendMedium">中規模セール</span>
-      <span class="legend-item small" data-i18n="legendSmall">小型セール</span>
-      <span class="legend-item past" data-i18n="legendPast">過去のセール</span>
+      <span class="legend-item large predicted"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="legendLarge">大型セール（予想）</span></span>
+      <span class="legend-item medium predicted"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="legendMedium">中規模セール</span></span>
+      <span class="legend-item small predicted"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="legendSmall">小型セール</span></span>
+      <span class="legend-item past"><span class="legend-dot" aria-hidden="true"></span><span data-i18n="legendPast">過去のセール</span></span>
     </div>
   </section>
 

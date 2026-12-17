@@ -12,7 +12,7 @@
   --large-color: #ff4d4f;
   --medium-color: #ffa940;
   --small-color: #bfbfbf;
-  --predicted-opacity: 0.55;
+  --predicted-opacity: 0.78;
   --past-opacity: 0.35;
   --border-color: #3a3a3a;
   --shadow-color: rgba(0, 0, 0, 0.4);
@@ -35,7 +35,7 @@
   --large-color: #e62e04;
   --medium-color: #ff8c1a;
   --small-color: #8c8c8c;
-  --predicted-opacity: 0.6;
+  --predicted-opacity: 0.8;
   --past-opacity: 0.4;
   --border-color: #e0e0e0;
   --shadow-color: rgba(0, 0, 0, 0.08);
@@ -259,6 +259,26 @@ h2 {
   opacity: var(--past-opacity);
 }
 
+.calendar-day.past.in-sale {
+  opacity: 0.8;
+}
+
+/* セール期間の日は規模色で薄く色付け */
+.calendar-day.in-sale:not(.today).large {
+  background-color: color-mix(in srgb, var(--large-color) 20%, var(--bg-color));
+  border-color: color-mix(in srgb, var(--large-color) 45%, var(--border-color));
+}
+
+.calendar-day.in-sale:not(.today).medium {
+  background-color: color-mix(in srgb, var(--medium-color) 20%, var(--bg-color));
+  border-color: color-mix(in srgb, var(--medium-color) 45%, var(--border-color));
+}
+
+.calendar-day.in-sale:not(.today).small {
+  background-color: color-mix(in srgb, var(--small-color) 20%, var(--bg-color));
+  border-color: color-mix(in srgb, var(--small-color) 45%, var(--border-color));
+}
+
 .calendar-day .sale-dot {
   width: 8px;
   height: 8px;
@@ -271,6 +291,35 @@ h2 {
 .calendar-day .sale-dot.medium { background-color: var(--medium-color); }
 .calendar-day .sale-dot.small { background-color: var(--small-color); }
 .calendar-day .sale-dot.predicted { opacity: var(--predicted-opacity); }
+
+/* 今日のセルは塗りと同じ系統色なので、ドットに縁取りを付けて見えるようにする */
+.calendar-day.today .sale-dot {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px var(--today-text);
+}
+
+.sale-end-tag {
+  margin-top: 2px;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--badge-text);
+}
+
+.sale-end-tag.large { background-color: var(--large-color); }
+.sale-end-tag.medium { background-color: var(--medium-color); }
+.sale-end-tag.small { background-color: var(--small-color); }
+
+.calendar-day.today .sale-end-tag {
+  background-color: var(--today-text);
+  color: var(--accent);
+}
 /* セール一覧フィルタータブ */
 .sales-list-tabs {
   display: flex;
@@ -546,6 +595,12 @@ footer {
     width: 6px;
     height: 6px;
     margin-top: 2px;
+  }
+
+  .sale-end-tag {
+    margin-top: 1px;
+    padding: 0 0.2em;
+    font-size: 0.5rem;
   }
 
   .sale-item {
