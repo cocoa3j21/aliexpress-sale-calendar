@@ -146,6 +146,16 @@ header {
   display: inline;
 }
 
+/* タイムゾーンピッカー（選択中のTZ名はラベル横に併記） */
+.tz-picker {
+  margin-top: 0.5rem;
+}
+
+.tz-current {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+}
+
 /* テーマ切り替えボタン */
 .theme-toggle {
   background: var(--card-bg);
@@ -839,6 +849,29 @@ footer {
   .lang-option {
     font-size: 0.7rem;
     padding: 0.22rem 0.45rem;
+  }
+
+  /* モバイルはピッカーを1行の横スクロールにしてヘッダーの高さを抑える */
+  .lang-picker {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    text-align: left;
+  }
+
+  .lang-options,
+  .tz-options {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.3rem;
+    max-width: 100%;
+  }
+
+  .lang-option,
+  .tz-option {
+    flex-shrink: 0;
   }
 
   .theme-toggle {

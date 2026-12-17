@@ -29,7 +29,7 @@ let currentLang = "ja";
 const I18N = {
   ja: {
     title: "アリエク セールカレンダー",
-    subtitle: "AliExpress（アリエク）のセール日程を日本時間で表示します",
+    subtitle: "AliExpress（アリエク）のセール日程を{tz}で表示します",
     countdownHeading: "次のセールまでのカウントダウン",
     days: "日",
     hours: "時",
@@ -45,6 +45,7 @@ const I18N = {
     startDay: "開始日",
     startEndDay: "開始・終了",
     languageLabel: "表示言語",
+    timezoneLabel: "タイムゾーン",
     calendarHeading: "月別カレンダー",
     prevMonth: "< 前月",
     nextMonth: "次月 >",
@@ -61,7 +62,6 @@ const I18N = {
     footerCopy: "© 2026 アリエク セールカレンダー | 日程・割引・対象商品は変動する可能性があります。購入前にAliExpress公式サイトでご確認ください。",
     footerDisclaimer: "本サイトは非公式のファン作成ツールであり、AliExpressおよびAliExpress関連会社とは関係ありません。",
     statusPredicted: "予想",
-    jstLabel: "（日本時間）",
     dateRangeSeparator: " 〜 ",
     icsButton: "Googleカレンダーに追加（ICSダウンロード）",
     venueLink: "セール会場を見る",
@@ -78,7 +78,7 @@ const I18N = {
   },
   en: {
     title: "AliExpress Sale Calendar",
-    subtitle: "AliExpress sale schedule in Japan Standard Time (JST)",
+    subtitle: "AliExpress sale schedule displayed in {tz}",
     countdownHeading: "Countdown to the Next Sale",
     days: "Days",
     hours: "Hours",
@@ -94,6 +94,7 @@ const I18N = {
     startDay: "First day",
     startEndDay: "First / last day",
     languageLabel: "Language",
+    timezoneLabel: "Time zone",
     calendarHeading: "Monthly Calendar",
     prevMonth: "< Prev",
     nextMonth: "Next >",
@@ -110,7 +111,6 @@ const I18N = {
     footerCopy: "© 2026 AliExpress Sale Calendar | Dates, discounts, and eligible products are subject to change. Please check the official AliExpress site before purchasing.",
     footerDisclaimer: "This site is an unofficial fan-made tool and is not affiliated with AliExpress or its related companies.",
     statusPredicted: "Predicted",
-    jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Add to Google Calendar (Download ICS)",
     venueLink: "View sale venue",
@@ -127,7 +127,7 @@ const I18N = {
   },
   pt: {
     title: "Calendário de Promoções AliExpress",
-    subtitle: "Cronograma de promoções da AliExpress no Horário Padrão do Japão (JST)",
+    subtitle: "Cronograma de promoções da AliExpress exibido no fuso {tz}",
     countdownHeading: "Contagem regressiva para a próxima promoção",
     days: "Dias",
     hours: "Horas",
@@ -143,6 +143,7 @@ const I18N = {
     startDay: "Primeiro dia",
     startEndDay: "Primeiro / último dia",
     languageLabel: "Idioma",
+    timezoneLabel: "Fuso horário",
     calendarHeading: "Calendário mensal",
     prevMonth: "< Anterior",
     nextMonth: "Próximo >",
@@ -159,7 +160,6 @@ const I18N = {
     footerCopy: "© 2026 Calendário de Promoções AliExpress | Datas, descontos e produtos podem mudar. Verifique o site oficial da AliExpress antes de comprar.",
     footerDisclaimer: "Este site é uma ferramenta não oficial feita por fãs e não tem afiliação com a AliExpress ou suas empresas relacionadas.",
     statusPredicted: "Prevista",
-    jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Adicionar ao Google Agenda (baixar ICS)",
     venueLink: "Ver a promoção",
@@ -176,7 +176,7 @@ const I18N = {
   },
   ko: {
     title: "알리익스프레스 세일 캘린더",
-    subtitle: "알리익스프레스 세일 일정을 일본 표준시(JST)로 표시합니다",
+    subtitle: "알리익스프레스 세일 일정을 {tz}(으)로 표시합니다",
     countdownHeading: "다음 세일까지의 카운트다운",
     days: "일",
     hours: "시간",
@@ -192,6 +192,7 @@ const I18N = {
     startDay: "시작일",
     startEndDay: "시작·종료",
     languageLabel: "표기 언어",
+    timezoneLabel: "시간대",
     calendarHeading: "월별 캘린더",
     prevMonth: "< 이전",
     nextMonth: "다음 >",
@@ -208,7 +209,6 @@ const I18N = {
     footerCopy: "© 2026 알리익스프레스 세일 캘린더 | 일정, 할인율, 대상 상품은 변경될 수 있습니다. 구매 전 알리익스프레스 공식 사이트에서 확인하세요.",
     footerDisclaimer: "본 사이트는 비공식 팬 제작 도구이며 알리익스프레스 및 관련 회사와 관계가 없습니다.",
     statusPredicted: "예상",
-    jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Google 캘린더에 추가 (ICS 다운로드)",
     venueLink: "세일 페이지 보기",
@@ -225,7 +225,7 @@ const I18N = {
   },
   es: {
     title: "Calendario de Ofertas de AliExpress",
-    subtitle: "Calendario de ofertas de AliExpress en hora estándar de Japón (JST)",
+    subtitle: "Calendario de ofertas de AliExpress mostrado en {tz}",
     countdownHeading: "Cuenta regresiva para la próxima oferta",
     days: "Días",
     hours: "Horas",
@@ -241,6 +241,7 @@ const I18N = {
     startDay: "Primer día",
     startEndDay: "Primero / último día",
     languageLabel: "Idioma",
+    timezoneLabel: "Zona horaria",
     calendarHeading: "Calendario mensual",
     prevMonth: "< Anterior",
     nextMonth: "Siguiente >",
@@ -257,7 +258,6 @@ const I18N = {
     footerCopy: "© 2026 Calendario de Ofertas de AliExpress | Las fechas, descuentos y productos pueden cambiar. Verifica el sitio oficial de AliExpress antes de comprar.",
     footerDisclaimer: "Este sitio es una herramienta no oficial creada por fans y no está afiliado a AliExpress ni a sus empresas relacionadas.",
     statusPredicted: "Prevista",
-    jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Añadir a Google Calendar (descargar ICS)",
     venueLink: "Ver la oferta",
@@ -274,7 +274,7 @@ const I18N = {
   },
   fr: {
     title: "Calendrier des Soldes AliExpress",
-    subtitle: "Calendrier des soldes AliExpress en heure standard du Japon (JST)",
+    subtitle: "Le calendrier des soldes AliExpress est affiché en {tz}",
     countdownHeading: "Compte à rebours avant la prochaine vente",
     days: "Jours",
     hours: "Heures",
@@ -290,6 +290,7 @@ const I18N = {
     startDay: "Premier jour",
     startEndDay: "Premier / dernier jour",
     languageLabel: "Langue affichée",
+    timezoneLabel: "Fuseau horaire",
     calendarHeading: "Calendrier mensuel",
     prevMonth: "< Préc.",
     nextMonth: "Suivant >",
@@ -306,7 +307,6 @@ const I18N = {
     footerCopy: "© 2026 Calendrier des Soldes AliExpress | Les dates, réductions et produits peuvent changer. Veuillez vérifier le site officiel d'AliExpress avant d'acheter.",
     footerDisclaimer: "Ce site est un outil non officiel créé par des fans et n'est pas affilié à AliExpress ni à ses sociétés liées.",
     statusPredicted: "Prévue",
-    jstLabel: " (JST)",
     dateRangeSeparator: " - ",
     icsButton: "Ajouter à Google Agenda (télécharger ICS)",
     venueLink: "Voir la vente",
@@ -350,9 +350,10 @@ function mapNavigatorLang(lang) {
 function applyI18n() {
   document.documentElement.lang = currentLang;
   document.title = t("title");
+  const zone = zoneLongLabel(currentTimeZone);
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    el.textContent = t(key);
+    el.textContent = t(key).replace(/\{tz\}/g, zone);
   });
 }
 
@@ -420,7 +421,193 @@ function setLang(lang) {
   }
   applyI18n();
   updateLangPicker();
+  updateTzPicker();
   updateThemeButton();
+  renderCountdown();
+  renderCalendar();
+  renderSalesList();
+}
+
+/* ---------- タイムゾーン ---------- */
+const TZ_KEY = "aliexpress-sale-tz";
+const DEFAULT_TZ = "Asia/Tokyo";
+const TZ_PRESETS = [
+  "Asia/Tokyo",
+  "Asia/Seoul",
+  "Asia/Shanghai",
+  "Asia/Jakarta",
+  "Europe/Paris",
+  "America/Sao_Paulo",
+  "America/Los_Angeles",
+  "UTC",
+];
+let currentTimeZone = DEFAULT_TZ;
+let detectedTimeZone = DEFAULT_TZ;
+let zoneDayFormatter = null;
+
+function isSupportedTimeZone(tz) {
+  if (typeof tz !== "string" || !tz) return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+function detectTimeZone() {
+  try {
+    const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (isSupportedTimeZone(local)) return local;
+  } catch (err) {
+    /* resolvedOptions 非対応の環境は JST にフォールバック */
+  }
+  return DEFAULT_TZ;
+}
+
+function initTimeZone() {
+  detectedTimeZone = detectTimeZone();
+  const urlTz = new URLSearchParams(location.search).get("tz");
+  const saved = localStorage.getItem(TZ_KEY);
+  if (isSupportedTimeZone(urlTz)) currentTimeZone = urlTz;
+  else if (isSupportedTimeZone(saved)) currentTimeZone = saved;
+  else currentTimeZone = detectedTimeZone;
+  zoneDayFormatter = null;
+}
+
+function timeZoneList() {
+  const list = TZ_PRESETS.slice();
+  [currentTimeZone, detectedTimeZone].forEach((tz) => {
+    if (isSupportedTimeZone(tz) && list.indexOf(tz) === -1) list.unshift(tz);
+  });
+  return list;
+}
+
+function zoneNamePart(tz, style) {
+  try {
+    const parts = new Intl.DateTimeFormat(currentLocale(), { timeZone: tz, timeZoneName: style }).formatToParts(new Date());
+    const found = parts.find((p) => p.type === "timeZoneName");
+    return found ? found.value : "";
+  } catch (err) {
+    return "";
+  }
+}
+
+function zoneCity(tz) {
+  if (tz === "UTC" || tz.indexOf("/") === -1) return tz;
+  const city = tz.split("/").pop().replace(/_/g, " ");
+  try {
+    return decodeURIComponent(city);
+  } catch (err) {
+    return city;
+  }
+}
+
+// ピッカー用の短いラベル（例: "GMT+9 Tokyo"）
+function zonePillLabel(tz) {
+  const offset = zoneNamePart(tz, "shortOffset") || tz;
+  const city = zoneCity(tz);
+  return city === offset ? offset : offset + " " + city;
+}
+
+// 見出し・注記用のラベル（例: ja "JST"、en "Japan Time"、fr "UTC+9"）
+function zoneShortLabel(tz) {
+  const generic = zoneNamePart(tz, "shortGeneric");
+  if (generic && generic.length <= 10) return generic;
+  return zoneNamePart(tz, "shortOffset") || tz;
+}
+
+// 説明文用の正式名称（例: ja "日本標準時"）
+function zoneLongLabel(tz) {
+  return zoneNamePart(tz, "longGeneric") || zoneShortLabel(tz);
+}
+
+// 表示TZ上の年月日を YYYYMMDD の数値キーにする（日境界の比較用）
+function dayKey(date) {
+  if (!zoneDayFormatter) {
+    zoneDayFormatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone: currentTimeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+  }
+  const parts = zoneDayFormatter.formatToParts(date);
+  const value = (type) => {
+    const found = parts.find((p) => p.type === type);
+    return found ? found.value : "";
+  };
+  return parseInt(value("year"), 10) * 10000 + parseInt(value("month"), 10) * 100 + parseInt(value("day"), 10);
+}
+
+function zoneParts(date) {
+  const key = dayKey(date);
+  return { y: Math.floor(key / 10000), m: Math.floor(key / 100) % 100, d: key % 100 };
+}
+
+function cacheSaleDays() {
+  salesData.forEach((sale) => {
+    sale.startKey = dayKey(sale.startDate);
+    sale.endKey = dayKey(sale.endDate);
+  });
+}
+
+function buildTzPicker() {
+  const box = document.getElementById("tz-options");
+  if (!box) return;
+  box.innerHTML = "";
+  timeZoneList().forEach((tz) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lang-option tz-option";
+    btn.dataset.tz = tz;
+    btn.title = tz;
+    const mark = document.createElement("span");
+    mark.className = "lang-check";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = "✓";
+    const label = document.createElement("span");
+    label.className = "lang-name";
+    label.textContent = zonePillLabel(tz);
+    btn.appendChild(mark);
+    btn.appendChild(label);
+    btn.addEventListener("click", () => setTimeZone(tz));
+    box.appendChild(btn);
+  });
+  updateTzPicker();
+}
+
+function updateTzPicker() {
+  const box = document.getElementById("tz-options");
+  if (box) {
+    box.setAttribute("aria-label", t("timezoneLabel"));
+    const hint = document.getElementById("tz-current");
+    if (hint) hint.textContent = wrapParen(zoneLongLabel(currentTimeZone)).trim();
+  }
+  document.querySelectorAll(".tz-option").forEach((btn) => {
+    const active = btn.dataset.tz === currentTimeZone;
+    btn.setAttribute("aria-pressed", String(active));
+    if (active) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
+  });
+}
+
+function setTimeZone(tz) {
+  if (!isSupportedTimeZone(tz)) return;
+  currentTimeZone = tz;
+  zoneDayFormatter = null;
+  localStorage.setItem(TZ_KEY, tz);
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set("tz", tz);
+    history.replaceState(null, "", url.toString());
+  } catch (err) {
+    /* URL 更新に非対応の環境ではスキップ */
+  }
+  cacheSaleDays();
+  applyI18n();
+  updateLangPicker();
+  updateTzPicker();
   renderCountdown();
   renderCalendar();
   renderSalesList();
@@ -502,6 +689,7 @@ function matchesListFilter(sale, now) {
 }
 
 async function init() {
+  initTimeZone();
   initLang();
   initTheme();
   initListTabs();
@@ -515,6 +703,11 @@ async function init() {
       sale.startDate = new Date(sale.start);
       sale.endDate = new Date(sale.end);
     });
+    cacheSaleDays();
+
+    const view = zoneParts(new Date());
+    currentViewDate = new Date(view.y, view.m - 1, 1);
+    buildTzPicker();
 
     renderCountdown();
     renderCalendar();
@@ -543,26 +736,36 @@ function currentLocale() {
 }
 
 function formatDate(date) {
+  const q = zoneParts(date);
   if (currentLang === "ja") {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${y}/${m}/${d}`;
+    return `${q.y}/${pad2(q.m)}/${pad2(q.d)}`;
   }
-  return new Intl.DateTimeFormat(currentLocale(), { year: "numeric", month: "short", day: "numeric" }).format(date);
+  return new Intl.DateTimeFormat(currentLocale(), {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: currentTimeZone,
+  }).format(date);
 }
 
-function formatMonth(date) {
-  if (currentLang === "ja") {
-    const y = date.getFullYear();
-    const m = date.getMonth() + 1;
-    return `${y}年${m}月`;
-  }
-  return new Intl.DateTimeFormat(currentLocale(), { year: "numeric", month: "long" }).format(date);
+function formatTime(date) {
+  return new Intl.DateTimeFormat(currentLocale(), {
+    timeZone: currentTimeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(date);
 }
 
-function isSameDay(a, b) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+function formatDateTime(date) {
+  return formatDate(date) + " " + formatTime(date);
+}
+
+function formatMonthKey(year, month) {
+  if (currentLang === "ja") return `${year}年${month + 1}月`;
+  // 月名だけを見る。UTC 基準の日付を使って表示TZでのズレを避ける
+  const ref = new Date(Date.UTC(year, month, 15, 12, 0, 0));
+  return new Intl.DateTimeFormat(currentLocale(), { year: "numeric", month: "long", timeZone: "UTC" }).format(ref);
 }
 
 // カレンダーセルの境界日バッジ（kind: "start" = 開始日 / "" = 最終日）
@@ -574,12 +777,13 @@ function makeDayTag(text, scaleClass, kind) {
 }
 
 function formatShortDate(date) {
-  if (currentLang === "ja") {
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${m}/${d}`;
-  }
-  return new Intl.DateTimeFormat(currentLocale(), { month: "short", day: "numeric" }).format(date);
+  const q = zoneParts(date);
+  if (currentLang === "ja") return `${pad2(q.m)}/${pad2(q.d)}`;
+  return new Intl.DateTimeFormat(currentLocale(), {
+    month: "short",
+    day: "numeric",
+    timeZone: currentTimeZone,
+  }).format(date);
 }
 
 function saleRangeLabel(sale) {
@@ -628,7 +832,7 @@ function renderCountdown() {
       return;
     }
     if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeadingOngoing");
-    const isLastDay = isSameDay(next.endDate, now);
+    const isLastDay = dayKey(next.endDate) === dayKey(now);
     const endsToday = isLastDay ? wrapParen(t("endsToday")) : "";
     showDiff(diffEnd, t("endsInPrefix") + shortSaleName(next) + " " + saleRangeLabel(next) + endsToday);
   } else {
@@ -655,10 +859,9 @@ function showDiff(diffMs, label) {
 function renderCalendar() {
   if (!els.calendarGrid || !els.currentMonth) return;
 
-  els.currentMonth.textContent = formatMonth(currentViewDate);
-
   const year = currentViewDate.getFullYear();
   const month = currentViewDate.getMonth();
+  els.currentMonth.textContent = formatMonthKey(year, month);
 
   const WEEKDAYS = {
     ja: ["日", "月", "火", "水", "木", "金", "土"],
@@ -677,13 +880,10 @@ function renderCalendar() {
     els.calendarGrid.appendChild(div);
   });
 
-  const firstDay = new Date(year, month, 1);
-  const lastDay = new Date(year, month + 1, 0);
-  const startOffset = firstDay.getDay();
-  const totalDays = lastDay.getDate();
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  // 表示TZで日付を割り直すため、セルは YYYYMMDD キーで扱う（曜日はTZに依存しないので UTC 基準で算出）
+  const startOffset = new Date(Date.UTC(year, month, 1)).getUTCDay();
+  const totalDays = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const todayKey = dayKey(new Date());
 
   for (let i = 0; i < startOffset; i++) {
     const div = document.createElement("div");
@@ -692,8 +892,7 @@ function renderCalendar() {
   }
 
   for (let d = 1; d <= totalDays; d++) {
-    const cellDate = new Date(year, month, d);
-    cellDate.setHours(0, 0, 0, 0);
+    const cellKey = year * 10000 + (month + 1) * 100 + d;
 
     const div = document.createElement("div");
     div.className = "calendar-day";
@@ -703,16 +902,10 @@ function renderCalendar() {
     num.textContent = d;
     div.appendChild(num);
 
-    if (cellDate.getTime() === today.getTime()) div.classList.add("today");
-    if (cellDate < today) div.classList.add("past");
+    if (cellKey === todayKey) div.classList.add("today");
+    if (cellKey < todayKey) div.classList.add("past");
 
-    const salesOnDay = salesData.filter((s) => {
-      const sStart = new Date(s.startDate);
-      sStart.setHours(0, 0, 0, 0);
-      const sEnd = new Date(s.endDate);
-      sEnd.setHours(0, 0, 0, 0);
-      return cellDate >= sStart && cellDate <= sEnd;
-    });
+    const salesOnDay = salesData.filter((s) => cellKey >= s.startKey && cellKey <= s.endKey);
 
     if (salesOnDay.length > 0) {
       const scaleOrder = { 大型: 3, 中規模: 2, 小型: 1 };
@@ -723,14 +916,14 @@ function renderCalendar() {
       div.classList.add("in-sale", topKey);
       if (salesOnDay.every((s) => s.endDate.getTime() < Date.now())) div.classList.add("ended");
       div.title = salesOnDay
-        .map((s) => saleName(s) + " " + formatDate(s.startDate) + t("dateRangeSeparator").trim() + formatDate(s.endDate))
+        .map((s) => saleName(s) + " " + formatDateTime(s.startDate) + t("dateRangeSeparator").trim() + formatDateTime(s.endDate))
         .join("\n");
 
       const markers = document.createElement("span");
       markers.className = "day-markers";
 
-      const ending = salesOnDay.find((s) => isSameDay(s.endDate, cellDate));
-      const starting = salesOnDay.find((s) => isSameDay(s.startDate, cellDate));
+      const ending = salesOnDay.find((s) => s.endKey === cellKey);
+      const starting = salesOnDay.find((s) => s.startKey === cellKey);
       if (ending || starting) {
         const tags = document.createElement("span");
         tags.className = "day-tags";
@@ -790,8 +983,8 @@ function renderSalesList() {
     item.className = "sale-item " + (sale.endDate <= now ? "past" : "");
 
     const scaleClass = "scale-" + scaleKey(sale.scale);
-    const startStr = formatDate(sale.startDate);
-    const endStr = formatDate(sale.endDate);
+    const startStr = formatDateTime(sale.startDate);
+    const endStr = formatDateTime(sale.endDate);
     const link = saleLink(sale);
 
     item.innerHTML =
@@ -800,7 +993,7 @@ function renderSalesList() {
       '<span class="scale-badge ' + scaleClass + '">' + escapeHtml(scaleLabel(sale.scale)) + "</span>" +
       '<span class="status-badge status-predicted">' + escapeHtml(t("statusPredicted")) + "</span>" +
       "</div>" +
-      '<div class="sale-date">' + startStr + t("dateRangeSeparator") + endStr + escapeHtml(t("jstLabel")) + "</div>" +
+      '<div class="sale-date">' + startStr + t("dateRangeSeparator") + endStr + escapeHtml(wrapParen(zoneShortLabel(currentTimeZone))) + "</div>" +
       '<div class="sale-note">' + escapeHtml(saleNote(sale)) + "</div>" +
       '<div class="sale-actions">' +
       '<a class="sale-link" href="' + escapeHtml(link.href) + '" target="_blank" rel="noopener noreferrer">' +
@@ -840,8 +1033,8 @@ function downloadICS(sale) {
     "BEGIN:VEVENT\r\n" +
     "UID:" + uid + "\r\n" +
     "DTSTAMP:" + now + "\r\n" +
-    "DTSTART;TZID=Asia/Tokyo:" + start + "\r\n" +
-    "DTEND;TZID=Asia/Tokyo:" + end + "\r\n" +
+    "DTSTART:" + start + "\r\n" +
+    "DTEND:" + end + "\r\n" +
     "SUMMARY:" + escapeHtml(saleName(sale)) + escapeHtml(t("icsSummarySuffix")) + "\r\n" +
     "DESCRIPTION:" + desc + "\r\n" +
     "END:VEVENT\r\n" +
@@ -859,14 +1052,8 @@ function downloadICS(sale) {
 }
 
 function formatICS(date) {
-  const d = new Date(date);
-  const y = d.getFullYear();
-  const m = pad2(d.getMonth() + 1);
-  const day = pad2(d.getDate());
-  const h = pad2(d.getHours());
-  const min = pad2(d.getMinutes());
-  const s = pad2(d.getSeconds());
-  return y + m + day + "T" + h + min + s;
+  // 絶対時刻（UTC）で書く。ローカル成分 + TZID 固定だと閲覧環境のTZ分ズレる
+  return new Date(date).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 }
 
 function escapeHtml(text) {
