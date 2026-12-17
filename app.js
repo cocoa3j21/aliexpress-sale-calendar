@@ -621,10 +621,6 @@ function renderCalendar() {
       const markers = document.createElement("span");
       markers.className = "day-markers";
 
-      const dot = document.createElement("span");
-      dot.className = "sale-dot " + topKey + " predicted";
-      markers.appendChild(dot);
-
       const ending = salesOnDay.find((s) => isSameDay(s.endDate, cellDate));
       if (ending) {
         const tag = document.createElement("span");
@@ -632,6 +628,10 @@ function renderCalendar() {
         tag.textContent = t("lastDay");
         markers.appendChild(tag);
       }
+
+      const dot = document.createElement("span");
+      dot.className = "sale-dot " + topKey + " predicted";
+      markers.appendChild(dot);
 
       div.appendChild(markers);
     }
