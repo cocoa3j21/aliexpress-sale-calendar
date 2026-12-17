@@ -653,6 +653,7 @@ function renderCalendar() {
       const topKey = scaleKey(top.scale);
 
       div.classList.add("in-sale", topKey);
+      if (salesOnDay.every((s) => s.endDate.getTime() < Date.now())) div.classList.add("ended");
       div.title = salesOnDay
         .map((s) => saleName(s) + " " + formatDate(s.startDate) + t("dateRangeSeparator").trim() + formatDate(s.endDate))
         .join("\n");

@@ -284,8 +284,24 @@ h2 {
   border-color: color-mix(in srgb, var(--small-color) 45%, var(--border-color));
 }
 
-/* マーカーは絶対配置にして、日付番号の位置を全セルで揃える */
-.day-markers {
+/* 終了済みのセール日は凡例と同じグレー系にし、進行中・今後の期間と区別する */
+.calendar-day.in-sale.ended:not(.today) {
+  background-color: color-mix(in srgb, var(--text-sub) 12%, var(--bg-color));
+  border-color: color-mix(in srgb, var(--text-sub) 30%, var(--border-color));
+}
+
+.calendar-day.in-sale.ended:not(.today) .sale-dot {
+  background-color: transparent;
+  border: 1.5px solid var(--text-sub);
+  opacity: 1;
+}
+
+.calendar-day.in-sale.ended:not(.today) .sale-end-tag {
+  background-color: var(--text-sub);
+  color: var(--bg-color);
+}
+
+/* マーカーは絶対配置にして、日付番号の位置を全セルで揃える */.day-markers {
   position: absolute;
   left: 0;
   right: 0;
@@ -310,10 +326,10 @@ h2 {
 .calendar-day .sale-dot.small { background-color: var(--small-color); }
 .calendar-day .sale-dot.predicted { opacity: var(--predicted-opacity); }
 
-/* 今日のセルは塗りと同じ系統色なので、ドットに縁取りを付けて見えるようにする */
+/* 今日のセルは塗りと同じ系統色なので、ドットを反転色で塗り潰して見えるようにする */
 .calendar-day.today .sale-dot {
   opacity: 1;
-  box-shadow: 0 0 0 1.5px var(--today-text);
+  background-color: var(--today-text);
 }
 
 .sale-end-tag {
@@ -533,7 +549,11 @@ h2 {
 .legend-item.medium .legend-dot { background-color: var(--medium-color); }
 .legend-item.small .legend-dot { background-color: var(--small-color); }
 .legend-item.predicted .legend-dot { opacity: var(--predicted-opacity); }
-.legend-item.past .legend-dot { background-color: var(--text-sub); opacity: var(--past-opacity); }
+/* 過去のセールは中抜きリングで、塗り潰しの規模ドットと区別する */
+.legend-item.past .legend-dot {
+  background-color: transparent;
+  border: 1.5px solid var(--text-sub);
+}
 
 /* 投げ銭 */
 .coffee-section {
