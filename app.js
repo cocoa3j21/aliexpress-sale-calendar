@@ -626,7 +626,7 @@ function renderCalendar() {
         const tag = document.createElement("span");
         tag.className = "sale-end-tag " + scaleKey(ending.scale);
         tag.textContent = t("lastDay");
-        markers.appendChild(tag);
+        div.appendChild(tag);
       }
 
       const dot = document.createElement("span");

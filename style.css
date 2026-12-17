@@ -312,15 +312,21 @@ h2 {
 }
 
 .sale-end-tag {
+  position: absolute;
+  top: calc(50% + 0.8rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
   padding: 0 0.35em;
   border-radius: 3px;
   font-size: 0.62rem;
   font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
-  max-width: 100%;
+  max-width: calc(100% - 4px);
   overflow: hidden;
   text-overflow: ellipsis;
+  pointer-events: none;
   color: var(--badge-text);
 }
 
@@ -614,11 +620,12 @@ footer {
   }
 
   /* モバイルは高さが足りないので、最終日はドットを省いてタグだけにする */
-  .day-markers:has(.sale-end-tag) .sale-dot {
+  .calendar-day:has(.sale-end-tag) .sale-dot {
     display: none;
   }
 
   .sale-end-tag {
+    top: calc(50% + 0.62rem);
     padding: 0 0.2em;
     font-size: 0.5rem;
     line-height: 1.25;
