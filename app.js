@@ -522,6 +522,17 @@ function wrapParen(text) {
   return currentLang === "ja" ? "（" + text + "）" : " (" + text + ")";
 }
 
+// カウントダウン行では「12.12／」のような日付由来の通し番号を省く（直後の期間と重複するため）
+function shortSaleName(sale) {
+  const name = saleName(sale);
+  const stripped = name
+    .replace(/\d{1,2}\.\d{1,2}\s*[／/]\s*/g, "")
+    .replace(/^\s*\d{1,2}\.\d{1,2}\s+/g, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return stripped || name;
+}
+
 /* ---------- カウントダウン ---------- */
 
 function renderCountdown() {
@@ -551,10 +562,10 @@ function renderCountdown() {
     if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeadingOngoing");
     const isLastDay = isSameDay(next.endDate, now);
     const endsToday = isLastDay ? wrapParen(t("endsToday")) : "";
-    showDiff(diffEnd, t("endsInPrefix") + saleName(next) + " " + saleRangeLabel(next) + endsToday);
+    showDiff(diffEnd, t("endsInPrefix") + shortSaleName(next) + " " + saleRangeLabel(next) + endsToday);
   } else {
     if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeading");
-    showDiff(diffMs, t("nextSalePrefix") + saleName(next) + " " + saleRangeLabel(next));
+    showDiff(diffMs, t("nextSalePrefix") + shortSaleName(next) + " " + saleRangeLabel(next));
   }
 }
 
