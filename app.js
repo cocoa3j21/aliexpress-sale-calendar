@@ -40,7 +40,7 @@ const I18N = {
     nextSalePrefix: "次: ",
     countdownHeadingOngoing: "開催中セールの終了までのカウントダウン",
     endsInPrefix: "終了まで: ",
-    lastDaySuffix: "（最終日）",
+    endsToday: "本日終了",
     lastDay: "最終日",
     calendarHeading: "月別カレンダー",
     prevMonth: "< 前月",
@@ -86,7 +86,7 @@ const I18N = {
     nextSalePrefix: "Next: ",
     countdownHeadingOngoing: "Countdown to the End of the Ongoing Sale",
     endsInPrefix: "Ends in: ",
-    lastDaySuffix: " (last day)",
+    endsToday: "ends today",
     lastDay: "Last day",
     calendarHeading: "Monthly Calendar",
     prevMonth: "< Prev",
@@ -132,7 +132,7 @@ const I18N = {
     nextSalePrefix: "Próxima: ",
     countdownHeadingOngoing: "Contagem regressiva até o fim da promoção em andamento",
     endsInPrefix: "Termina em: ",
-    lastDaySuffix: " (último dia)",
+    endsToday: "termina hoje",
     lastDay: "Último dia",
     calendarHeading: "Calendário mensal",
     prevMonth: "< Anterior",
@@ -178,7 +178,7 @@ const I18N = {
     nextSalePrefix: "다음: ",
     countdownHeadingOngoing: "진행 중인 세일 종료까지의 카운트다운",
     endsInPrefix: "종료까지: ",
-    lastDaySuffix: " (마지막 날)",
+    endsToday: "오늘 종료",
     lastDay: "마지막 날",
     calendarHeading: "월별 캘린더",
     prevMonth: "< 이전",
@@ -224,7 +224,7 @@ const I18N = {
     nextSalePrefix: "Próxima: ",
     countdownHeadingOngoing: "Cuenta regresiva hasta el fin de la oferta en curso",
     endsInPrefix: "Termina en: ",
-    lastDaySuffix: " (último día)",
+    endsToday: "termina hoy",
     lastDay: "Último día",
     calendarHeading: "Calendario mensual",
     prevMonth: "< Anterior",
@@ -270,7 +270,7 @@ const I18N = {
     nextSalePrefix: "Prochaine : ",
     countdownHeadingOngoing: "Compte à rebours jusqu'à la fin de la vente en cours",
     endsInPrefix: "Se termine dans : ",
-    lastDaySuffix: " (dernier jour)",
+    endsToday: "se termine aujourd'hui",
     lastDay: "Dernier jour",
     calendarHeading: "Calendrier mensuel",
     prevMonth: "< Préc.",
@@ -505,6 +505,23 @@ function isSameDay(a, b) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
+function formatShortDate(date) {
+  if (currentLang === "ja") {
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${m}/${d}`;
+  }
+  return new Intl.DateTimeFormat(currentLocale(), { month: "short", day: "numeric" }).format(date);
+}
+
+function saleRangeLabel(sale) {
+  return formatShortDate(sale.startDate) + t("dateRangeSeparator") + formatShortDate(sale.endDate);
+}
+
+function wrapParen(text) {
+  return currentLang === "ja" ? "（" + text + "）" : " (" + text + ")";
+}
+
 /* ---------- カウントダウン ---------- */
 
 function renderCountdown() {
@@ -533,10 +550,11 @@ function renderCountdown() {
     }
     if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeadingOngoing");
     const isLastDay = isSameDay(next.endDate, now);
-    showDiff(diffEnd, t("endsInPrefix") + saleName(next) + (isLastDay ? t("lastDaySuffix") : ""));
+    const endsToday = isLastDay ? wrapParen(t("endsToday")) : "";
+    showDiff(diffEnd, t("endsInPrefix") + saleName(next) + " " + saleRangeLabel(next) + endsToday);
   } else {
     if (els.countdownHeading) els.countdownHeading.textContent = t("countdownHeading");
-    showDiff(diffMs, t("nextSalePrefix") + saleName(next));
+    showDiff(diffMs, t("nextSalePrefix") + saleName(next) + " " + saleRangeLabel(next));
   }
 }
 
