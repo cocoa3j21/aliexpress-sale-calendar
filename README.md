@@ -26,6 +26,35 @@ GitHub Pages で公開でき、外部API・サーバー・データベースは�
 
 `aliexpress-sale-calendar/sales.json` を編集するだけで、カレンダーとカウントダウンが自動的に更新されます。
 
+### 翌年分の生成（`scripts/generate_sales.py`）
+
+前年実績をテンプレートに、翌年の行を規則で作り込みます。日付は前年と同じ月日へ移植し、`black-friday` の行だけ 11月第4金曜から算出します。
+
+```sh
+python scripts/generate_sales.py                 # dry-run（stdout に JSON、sales.json は触らない）
+python scripts/generate_sales.py --year 2028     # 対象年を指定
+python scripts/generate_sales.py --write         # sales.json に統合（同じフォルダに .bak-<stamp> を残す）
+```
+
+生成行は必ず `status: predicted` / `url: ""` です。既存の `id` と衝突する行はスキップされ、統合前に開始＜終了・`scale` の値域を検証します。
+
+### 週次の差分検知（`.github/workflows/sales-diff.yml`）
+
+毎週月曜 12:00 JST に公式 Wiki ページを取得し、`sales.json` の開催中・今後のセールと突き合わせて差分を Issue で提案します。
+
+- ページは `urlopen` で取れる SSR 本文に加え、`schemaDataV2` の URL エンコード済み HTML もデコードして日付を拾います。
+- `June 15–30` のような英字月・期間表記に対応し、記事内に年が無い項目は基準年を補完したうえで「要確認」として明示します。
+- 5xx / タイムアウトは最大3回リトライし、4xx では再試行しません。
+- `sales.json` の自動書き換えは一切行いません。反映は人の判断で `--write` か手編集で行ってください。
+
+### テスト
+
+```sh
+python -m pytest tests -q
+```
+
+抽出・生成ロジックの回帰を CI（`sales-diff.yml` のテストステップ）でも確認します。
+
 ## 使い方（ローカル確認）
 
 1. `d:/workspace/aliexpress-sale-calendar/` ディレクトリで `python -m http.server 8000` を実行する。

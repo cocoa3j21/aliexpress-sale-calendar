@@ -13,6 +13,8 @@ import argparse
 import json
 import re
 import sys
+import time
+import urllib.parse
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -21,6 +23,8 @@ from urllib.request import Request, urlopen
 
 JST = timezone(timedelta(hours=9))
 FETCH_TIMEOUT_SEC = 45
+FETCH_RETRIES = 3
+FETCH_BACKOFF_SEC = 5.0
 USER_AGENT = (
     "aliexpress-sale-calendar-diff-bot/1.0 "
     "(+https://github.com/cocoa3j21/aliexpress-sale-calendar; read-only diff reporter)"
@@ -31,11 +35,31 @@ ISO_Z_RE = re.compile(
 )
 ISO_DATE_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
 SLASH_DATE_RE = re.compile(r"\b(20\d{2})/(\d{1,2})/(\d{1,2})\b")
-EPOCH_MS_RE = re.compile(r"\b(1[6-9]\d{12})\b")
+EPOCH_MS_RE = re.compile(r"\b(1[6-9]\d{11})\b")
 COUNTDOWN_HINT_RE = re.compile(
     r"(countdown|endTime|startTime|saleEnd|saleStart|promoEnd|promoStart|deadline)",
     re.IGNORECASE,
 )
+
+MONTHS = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+    "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+}
+MONTH_ALT = "|".join(MONTHS)
+DASH = r"[\u2010-\u2015-]"
+# "June 15-30" / "November 1-11" / "January 15 - 30, 2026" / "June 15 to 30"
+MONTH_RANGE_RE = re.compile(
+    rf"\b({MONTH_ALT})\s+(\d{{1,2}})\s*(?:{DASH}\s*|\b(?:to|through|-)\s+)(?:({MONTH_ALT})\s+)?(\d{{1,2}})\b",
+    re.IGNORECASE,
+)
+# "November 11, 2026" / "November 11"
+MONTH_DAY_RE = re.compile(rf"\b({MONTH_ALT})\s+(\d{{1,2}})\b", re.IGNORECASE)
+# マッチの直後にある年（", 2026" / " 2026"）
+TRAILING_YEAR_RE = re.compile(rf"\s*,?\s*(20\d{{2}})")
+# 記事全体の基準年（タイトル見出し "Guide for 2026" など）
+CONTEXT_YEAR_RE = re.compile(rf"(?:for|in|of)\s+(20\d{{2}})|\b(20\d{{2}})\b")
+# SSR ペイロード（URL エンコード済みの本文 HTML）
+SSR_PAYLOAD_RE = re.compile(r'"(?:schemaDataV2|schemaData|content)"\s*:\s*"((?:%[0-9A-Fa-f]{2}|[^"\\])+)"')
 
 
 @dataclass(frozen=True)
@@ -43,6 +67,7 @@ class ExtractedInstant:
     raw: str
     dt: datetime
     source: str
+    year_explicit: bool = True
 
 
 @dataclass
@@ -92,33 +117,79 @@ def _parse_iso(value: str) -> datetime:
     return datetime.fromisoformat(value).astimezone(JST)
 
 
-def fetch_html(url: str) -> tuple[bool, str, str]:
-    """Returns (ok, html_or_error_message, detail)."""
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "ja,en;q=0.8"})
-    try:
-        with urlopen(req, timeout=FETCH_TIMEOUT_SEC) as resp:
-            charset = resp.headers.get_content_charset() or "utf-8"
-            body = resp.read().decode(charset, errors="replace")
-            return True, body, f"HTTP {getattr(resp, 'status', 200)}"
-    except HTTPError as exc:
-        return False, "", f"HTTPError {exc.code}: {exc.reason}"
-    except URLError as exc:
-        return False, "", f"URLError: {exc.reason}"
-    except TimeoutError:
-        return False, "", "TimeoutError: request timed out"
-    except OSError as exc:
-        return False, "", f"OSError: {exc}"
+def fetch_html(url: str, retries: int = FETCH_RETRIES) -> tuple[bool, str, str]:
+    """Returns (ok, html_or_error_message, detail). 一時的な失敗のみリトライする。"""
+    last_detail = "unknown"
+    for attempt in range(1, max(1, retries) + 1):
+        req = Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "ja,en;q=0.8"})
+        try:
+            with urlopen(req, timeout=FETCH_TIMEOUT_SEC) as resp:
+                charset = resp.headers.get_content_charset() or "utf-8"
+                body = resp.read().decode(charset, errors="replace")
+                detail = f"HTTP {getattr(resp, 'status', 200)}"
+                if attempt > 1:
+                    detail += f"（{attempt}回目成功）"
+                return True, body, detail
+        except HTTPError as exc:
+            last_detail = f"HTTPError {exc.code}: {exc.reason}"
+            if exc.code < 500 and exc.code != 429:
+                return False, "", last_detail  # 4xx は再試行しても同じ
+        except URLError as exc:
+            last_detail = f"URLError: {exc.reason}"
+        except TimeoutError:
+            last_detail = "TimeoutError: request timed out"
+        except OSError as exc:
+            last_detail = f"OSError: {exc}"
+        if attempt < retries:
+            time.sleep(FETCH_BACKOFF_SEC * attempt)
+    return False, "", f"{last_detail}（{retries}回試行）"
 
 
-def _dt_from_ymd(y: int, m: int, d: int, source: str, raw: str) -> ExtractedInstant | None:
+def decode_ssr_payloads(html: str) -> tuple[str, int]:
+    """URL エンコード済みの SSR 本文をデコードして結合する。
+
+    AliExpress の wiki-ssr ページは loaderData 内の schemaDataV2 に
+    エンコードされた HTML を埋めるため、生の HTML だけを見ると日付が全滅する。
+    Returns (追加分テキスト, 復号できたペイロード数)。
+    """
+    parts: list[str] = []
+    for match in SSR_PAYLOAD_RE.finditer(html):
+        raw = match.group(1)
+        if "%" not in raw:
+            continue
+        try:
+            decoded = urllib.parse.unquote_plus(raw)
+        except (UnicodeDecodeError, ValueError):
+            continue
+        if re.search(rf"\b({MONTH_ALT})\b", decoded, re.IGNORECASE):
+            parts.append(decoded)
+    return "\n".join(parts), len(parts)
+
+
+def infer_context_year(html: str, now: datetime) -> tuple[int, str]:
+    """本文から基準年を推定する。無ければ現在年（来年表記の可能性がある旨を返す）。"""
+    title = re.search(r"<title[^>]*>([\s\S]*?)</title>", html, re.IGNORECASE)
+    for scope, label in ((title.group(1) if title else "", "title"), (html[:20000], "body")):
+        match = CONTEXT_YEAR_RE.search(scope)
+        if match:
+            year = int(match.group(1) or match.group(2))
+            if 2020 <= year <= 2100:
+                return year, f"{label} の {year} 表記"
+    return now.year, "記事に年表記なし＝現在年を仮定（要確認）"
+
+
+def _dt_from_ymd(y: int, m: int, d: int, source: str, raw: str, year_explicit: bool = True) -> ExtractedInstant | None:
     try:
         dt = datetime(y, m, d, tzinfo=JST)
     except ValueError:
         return None
-    return ExtractedInstant(raw=raw, dt=dt, source=source)
+    return ExtractedInstant(raw=raw, dt=dt, source=source, year_explicit=year_explicit)
 
 
-def extract_datetimes(html: str) -> list[ExtractedInstant]:
+def extract_datetimes(html: str, now: datetime | None = None) -> tuple[list[ExtractedInstant], dict[str, str]]:
+    """ページから日時候補を抽出する。戻り値は (候補一覧, 診断メモ)."""
+    now = now or datetime.now(JST)
+    notes: dict[str, str] = {}
     found: list[ExtractedInstant] = []
     seen: set[str] = set()
 
@@ -128,7 +199,32 @@ def extract_datetimes(html: str) -> list[ExtractedInstant]:
             seen.add(key)
             found.append(inst)
 
-    for match in ISO_Z_RE.finditer(html):
+    decoded, payload_count = decode_ssr_payloads(html)
+    notes["ssr"] = f"エンコード済み本文を {payload_count} 件デコード" if payload_count else "エンコード済み本文なし（生の HTML のみ）"
+    haystack = html + "\n" + decoded
+
+    context_year, year_reason = infer_context_year(haystack, now)
+    notes["year"] = f"基準年 {context_year}（{year_reason}）"
+
+    range_spans = []
+    for match in MONTH_RANGE_RE.finditer(haystack):
+        range_spans.append((match.start(), match.end()))
+        _add_month_range(add, match, haystack, context_year)
+
+    for match in MONTH_DAY_RE.finditer(haystack):
+        # 「June 15–30」の開始日を単独日として二重計上しない
+        if any(start <= match.start() < end for start, end in range_spans):
+            continue
+        month = MONTHS.get(match.group(1).lower())
+        day = int(match.group(2))
+        if month is None or not 1 <= day <= 31:
+            continue
+        year, explicit = _year_around(match, haystack, context_year)
+        inst = _dt_from_ymd(year, month, day, "month_day", match.group(0), explicit)
+        if inst:
+            add(inst)
+
+    for match in ISO_Z_RE.finditer(haystack):
         raw = match.group(0)
         try:
             if raw.endswith("Z"):
@@ -139,17 +235,17 @@ def extract_datetimes(html: str) -> list[ExtractedInstant]:
             continue
         add(ExtractedInstant(raw=raw, dt=dt, source="iso_in_html"))
 
-    for match in ISO_DATE_RE.finditer(html):
+    for match in ISO_DATE_RE.finditer(haystack):
         inst = _dt_from_ymd(int(match.group(1)), int(match.group(2)), int(match.group(3)), "yyyy-mm-dd", match.group(0))
         if inst:
             add(inst)
 
-    for match in SLASH_DATE_RE.finditer(html):
+    for match in SLASH_DATE_RE.finditer(haystack):
         inst = _dt_from_ymd(int(match.group(1)), int(match.group(2)), int(match.group(3)), "yyyy/mm/dd", match.group(0))
         if inst:
             add(inst)
 
-    for match in EPOCH_MS_RE.finditer(html):
+    for match in EPOCH_MS_RE.finditer(haystack):
         raw = match.group(1)
         try:
             dt = datetime.fromtimestamp(int(raw) / 1000.0, tz=timezone.utc).astimezone(JST)
@@ -158,8 +254,8 @@ def extract_datetimes(html: str) -> list[ExtractedInstant]:
         add(ExtractedInstant(raw=raw, dt=dt, source="epoch_ms"))
 
     # カウントダウン周辺の script 断片（ヒント用・精度は保証しない）
-    if COUNTDOWN_HINT_RE.search(html):
-        for block in re.findall(r"<script[^>]*>[\s\S]*?</script>", html, flags=re.IGNORECASE):
+    if COUNTDOWN_HINT_RE.search(haystack):
+        for block in re.findall(r"<script[^>]*>[\s\S]*?</script>", haystack, flags=re.IGNORECASE):
             if not COUNTDOWN_HINT_RE.search(block):
                 continue
             for match in ISO_DATE_RE.finditer(block):
@@ -170,7 +266,37 @@ def extract_datetimes(html: str) -> list[ExtractedInstant]:
                     add(inst)
 
     found.sort(key=lambda x: x.dt)
-    return found
+    return found, notes
+
+
+def _year_around(match: re.Match, haystack: str, context_year: int) -> tuple[int, bool]:
+    """マッチの直後（", 2026"）→ 直前（"2026 January"）→ 基準年の順で年を決める。"""
+    tail = TRAILING_YEAR_RE.match(haystack[match.end():match.end() + 12])
+    if tail:
+        return int(tail.group(1)), True
+    head = re.search(r"(20\d{2})\s*(?:年|/|\s)?$", haystack[max(0, match.start() - 12):match.start()])
+    if head:
+        return int(head.group(1)), True
+    return context_year, False
+
+
+def _add_month_range(add, match: re.Match, haystack: str, context_year: int) -> None:
+    start_month = MONTHS.get(match.group(1).lower())
+    end_month_key = (match.group(3) or match.group(1)).lower()
+    end_month = MONTHS.get(end_month_key)
+    start_day = int(match.group(2))
+    end_day = int(match.group(4))
+    if start_month is None or end_month is None:
+        return
+    year, explicit = _year_around(match, haystack, context_year)
+    inst = _dt_from_ymd(year, start_month, start_day, "month_range", match.group(0), explicit)
+    if inst:
+        add(inst)
+    # 11/1 – 12/2 のような月跨ぎは終了側の年も進める
+    end_year = year + 1 if end_month < start_month else year
+    inst = _dt_from_ymd(end_year, end_month, end_day, "month_range", match.group(0), explicit)
+    if inst:
+        add(inst)
 
 
 def _date_key(dt: datetime) -> str:
@@ -186,20 +312,36 @@ def dates_near_sale(extracted: list[ExtractedInstant], sale: SaleRow, window_day
     return [e for e in extracted if lo <= e.dt <= hi]
 
 
-def compare_sales(sales: list[SaleRow], extracted: list[ExtractedInstant], now: datetime) -> tuple[list[str], list[str], bool]:
+def compare_sales(
+    sales: list[SaleRow], extracted: list[ExtractedInstant], now: datetime, notes: dict[str, str] | None = None
+) -> tuple[list[str], list[str], bool]:
     """Returns (diff_lines, info_lines, has_diff)."""
     diff_lines: list[str] = []
     info_lines: list[str] = []
     has_diff = False
+    notes = notes or {}
 
     upcoming = [s for s in sales if s.end > now]
     upcoming.sort(key=lambda s: s.start)
 
     if not extracted:
-        diff_lines.append("- ページから日時候補を抽出できませんでした（JS 描画のみの可能性があります）。")
+        diagnosis = "、".join(f"{k}={v}" for k, v in notes.items()) or "診断情報なし"
+        diff_lines.append(
+            f"- ページから日時候補を抽出できませんでした（{diagnosis}）。"
+            " 生 HTML に日付が無く、SSR ペイロードもデコードできていない可能性があります。"
+        )
         has_diff = True
     else:
         info_lines.append(f"- 抽出した日時候補: **{len(extracted)}** 件")
+        if notes:
+            info_lines.append(f"- 抽出診断: {'、'.join(f'{k}={v}' for k, v in notes.items())}")
+        inferred = [e for e in extracted if not e.year_explicit]
+        if inferred:
+            diff_lines.append(
+                f"- 抽出候補 {len(inferred)} 件は記事内に年が明記されておらず基準年を補完しました（要確認）: "
+                + ", ".join(sorted({_date_key(e.dt) for e in inferred})[:12])
+            )
+            has_diff = True
 
     covered_sale_ids: set[str] = set()
     for sale in upcoming:
@@ -282,9 +424,16 @@ def build_fetch_failure_report(url: str, sales_path: Path, detail: str) -> str:
     )
 
 
-def build_report(url: str, sales_path: Path, sales: list[SaleRow], extracted: list[ExtractedInstant], fetch_detail: str) -> tuple[str, bool]:
+def build_report(
+    url: str,
+    sales_path: Path,
+    sales: list[SaleRow],
+    extracted: list[ExtractedInstant],
+    fetch_detail: str,
+    notes: dict[str, str] | None = None,
+) -> tuple[str, bool]:
     now = datetime.now(JST)
-    diff_lines, info_lines, has_diff = compare_sales(sales, extracted, now)
+    diff_lines, info_lines, has_diff = compare_sales(sales, extracted, now, notes)
 
     lines = [
         "# sales.json 差分レポート",
@@ -301,12 +450,13 @@ def build_report(url: str, sales_path: Path, sales: list[SaleRow], extracted: li
     ]
 
     if extracted:
-        lines.append("| 日時 (JST) | ソース | raw |")
-        lines.append("| --- | --- | --- |")
+        lines.append("| 日時 (JST) | ソース | 年 | raw |")
+        lines.append("| --- | --- | --- | --- |")
         for e in extracted[:40]:
-            lines.append(f"| {e.dt.strftime('%Y-%m-%d %H:%M')} | {e.source} | `{e.raw[:48]}` |")
+            year_flag = "明示" if e.year_explicit else "補完"
+            lines.append(f"| {e.dt.strftime('%Y-%m-%d %H:%M')} | {e.source} | {year_flag} | `{e.raw[:48]}` |")
         if len(extracted) > 40:
-            lines.append(f"| … | … | 他 {len(extracted) - 40} 件 |")
+            lines.append(f"| … | … | … | 他 {len(extracted) - 40} 件 |")
     else:
         lines.append("_（候補なし）_")
 
@@ -355,8 +505,13 @@ def main() -> int:
         print(build_fetch_failure_report(args.campaign_url, sales_path, detail))
         return 2
 
-    extracted = extract_datetimes(html)
-    report, has_diff = build_report(args.campaign_url, sales_path, sales, extracted, detail)
+    try:
+        extracted, notes = extract_datetimes(html)
+    except Exception as exc:  # レポート生成自体は落とさない
+        print(build_fetch_failure_report(args.campaign_url, sales_path, f"抽出中に例外: {type(exc).__name__}: {exc}"))
+        return 2
+
+    report, has_diff = build_report(args.campaign_url, sales_path, sales, extracted, detail, notes)
     print(report)
     return 1 if has_diff else 0
 

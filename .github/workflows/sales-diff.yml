@@ -24,6 +24,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Test diff extractor
+        run: |
+          python3 -m pip install --quiet pytest
+          python3 -m pytest tests -q
+
       - name: Compare sales.json with campaign page
         id: diff
         run: |
