@@ -324,6 +324,17 @@ def compare_sales(
     upcoming = [s for s in sales if s.end > now]
     upcoming.sort(key=lambda s: s.start)
 
+    # 記事に全く登場しない年は「未発表」とみなし、毎週のノイズにしない
+    page_years = {e.dt.year for e in extracted}
+    unannounced = [s for s in upcoming if s.start.astimezone(JST).year not in page_years]
+    if extracted and unannounced:
+        info_lines.append(
+            f"- 記事に年表記が無いセール {len(unannounced)} 件（"
+            + ", ".join(str(y) for y in sorted({s.start.astimezone(JST).year for s in unannounced}))
+            + " 年分）は未発表として差分判定から除外しました。"
+        )
+    upcoming = [s for s in upcoming if s not in unannounced] if extracted else upcoming
+
     if not extracted:
         diagnosis = "、".join(f"{k}={v}" for k, v in notes.items()) or "診断情報なし"
         diff_lines.append(

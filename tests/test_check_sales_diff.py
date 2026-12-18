@@ -102,7 +102,7 @@ def test_no_candidates_reports_diff():
 def test_inferred_only_candidates_report_diff():
     html = "<title>Guide for 2027</title><p>Singles' Day November 1–11.</p>"
     extracted, notes = mod.extract_datetimes(html, NOW)
-    sales = [_sale("a", NOW + timedelta(days=10), NOW + timedelta(days=16))]
+    sales = [_sale("a", datetime(2027, 11, 1, tzinfo=JST), datetime(2027, 11, 11, tzinfo=JST))]
     diff, info, has_diff = mod.compare_sales(sales, extracted, NOW, notes)
     assert has_diff
     assert any("基準年を補完" in line for line in diff)
@@ -115,6 +115,29 @@ def test_matching_dates_without_inference_report_no_diff():
     diff, info, has_diff = mod.compare_sales(sales, extracted, NOW, notes)
     assert has_diff is False
     assert any("一致" in line for line in info)
+
+
+def test_unannounced_year_is_excluded_from_diff():
+    """記事が 2026 年しか書っていない場合、2027 年分の未一致は毎週のノイズにしない。"""
+    html = "<title>Guide for 2026</title><p>Singles' Day November 1–11, 2026.</p>"
+    extracted, notes = mod.extract_datetimes(html, NOW)
+    sales = [
+        _sale("a-2026", datetime(2026, 11, 1, tzinfo=JST), datetime(2026, 11, 11, tzinfo=JST)),
+        _sale("a-2027", datetime(2027, 11, 1, tzinfo=JST), datetime(2027, 11, 11, tzinfo=JST)),
+    ]
+    diff, info, has_diff = mod.compare_sales(sales, extracted, NOW, notes)
+    assert has_diff is False
+    assert any("未発表" in line for line in info)
+    assert not any("a-2027" in line for line in diff)
+
+
+def test_no_candidates_still_flags_every_upcoming_sale():
+    html = "<title>Guide for 2027</title><p>本文に日付が一切ないページ。</p>"
+    extracted, notes = mod.extract_datetimes(html, NOW)
+    sales = [_sale("a", NOW + timedelta(days=10), NOW + timedelta(days=16))]
+    diff, info, has_diff = mod.compare_sales(sales, extracted, NOW, notes)
+    assert has_diff
+    assert any("a" in line for line in diff)
 
 
 class FakeResp:
